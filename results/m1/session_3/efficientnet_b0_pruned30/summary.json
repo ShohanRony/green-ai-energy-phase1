@@ -1,0 +1,29 @@
+{
+  "device": "cpu",
+  "arch": "efficientnet_b0",
+  "condition": "pruned30",
+  "size": 32,
+  "batch": 1,
+  "window_s": 5.0,
+  "pairs": 5,
+  "gross_j_per_image_mean": 0.3937548469352077,
+  "paired_difference_sd": 0.003053632312966827,
+  "paired_order_bias": -0.0036103111316254212,
+  "approx_mde_j_per_image": 0.0038237524808468924,
+  "conservative_screen_fraction": 0.01887992914966095,
+  "candidate_for_confirmation": false,
+  "total_active_j_mean": 24.806555356918082,
+  "above_idle_j_mean": 24.558648358798056,
+  "above_idle_fraction_mean": 0.9899974425887214,
+  "idle_power_w_mean": 0.0492406756294104,
+  "images_per_s_mean": 12.511922138700665,
+  "overlap_diagnostics": {
+    "total_sample_energy_j": 482.47403833997197,
+    "total_accounted_energy_j": 482.47403833997197,
+    "outside_energy_j": 181.89423484854797,
+    "relative_discrepancy": 0.0
+  },
+  "thermal_flagged": false,
+  "thermal_threshold_t_mhz": 2881.11,
+  "condition_voided": false
+}
