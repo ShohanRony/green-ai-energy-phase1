@@ -1,0 +1,29 @@
+{
+  "device": "cpu",
+  "arch": "mobilenet_v3_small",
+  "condition": "fp32_eager",
+  "size": 32,
+  "batch": 1,
+  "window_s": 5.0,
+  "pairs": 5,
+  "gross_j_per_image_mean": 0.1614593085214862,
+  "paired_difference_sd": 0.00014772696446293626,
+  "paired_order_bias": -0.0006917323700470878,
+  "approx_mde_j_per_image": 0.00018498341940333983,
+  "conservative_screen_fraction": 0.005429948867480494,
+  "candidate_for_confirmation": false,
+  "total_active_j_mean": 25.07198938637113,
+  "above_idle_j_mean": 24.786842423951004,
+  "above_idle_fraction_mean": 0.9886690052986911,
+  "idle_power_w_mean": 0.056785040822652656,
+  "images_per_s_mean": 30.932842553191925,
+  "overlap_diagnostics": {
+    "total_sample_energy_j": 485.1602418899863,
+    "total_accounted_energy_j": 485.1602418899863,
+    "outside_energy_j": 180.9565411959007,
+    "relative_discrepancy": 0.0
+  },
+  "thermal_flagged": false,
+  "thermal_threshold_t_mhz": 2881.11,
+  "condition_voided": false
+}
