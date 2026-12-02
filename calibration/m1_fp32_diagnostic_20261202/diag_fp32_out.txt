@@ -1,0 +1,76 @@
+=== (a) default (4 threads) ===
+resnet18: 183.2518 images/s
+mobilenet_v3_small: 32.7674 images/s
+efficientnet_b0: 11.8783 images/s
+
+=== (b) torch.set_flush_denormal(True) (4 threads) ===
+resnet18: 183.5014 images/s
+mobilenet_v3_small: 31.8454 images/s
+efficientnet_b0: 11.6606 images/s
+
+=== (c) torch.set_num_threads(1) ===
+resnet18: 154.1594 images/s
+mobilenet_v3_small: 186.1007 images/s
+efficientnet_b0: 62.7312 images/s
+
+=== Summary table (images/s) ===
+arch                      a_default   b_flush_denormal    c_1thread
+resnet18                   183.2518           183.5014     154.1594
+mobilenet_v3_small          32.7674            31.8454     186.1007
+efficientnet_b0             11.8783            11.6606      62.7312
+
+=== (d) profiler: top 10 ops by self CPU time, default setting only ===
+
+-- resnet18 --
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+      aten::_slow_conv2d_forward        76.34%     210.534ms        77.19%     212.871ms     212.871us          1000  
+                aten::clamp_min_        10.43%      28.772ms        10.43%      28.772ms      33.849us           850  
+         aten::native_batch_norm         7.11%      19.606ms         7.57%      20.890ms      20.890us          1000  
+                      aten::add_         1.15%       3.185ms         1.15%       3.185ms       7.962us           400  
+                     aten::empty         0.80%       2.207ms         0.80%       2.207ms       0.276us          8000  
+                         forward         0.77%       2.129ms       100.00%     275.775ms       5.515ms            50  
+              aten::_convolution         0.73%       2.020ms        78.09%     215.360ms     215.360us          1000  
+    aten::_batch_norm_impl_index         0.35%     976.940us         8.06%      22.220ms      22.220us          1000  
+                aten::batch_norm         0.34%     948.316us         8.40%      23.168ms      23.168us          1000  
+                      aten::view         0.28%     778.190us         0.28%     778.190us       0.741us          1050  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 275.775ms
+
+
+-- mobilenet_v3_small --
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+      aten::_slow_conv2d_forward        69.82%        1.307s        77.47%        1.450s      12.039us        120450  
+                    aten::narrow         6.39%     119.695ms        12.15%     227.427ms       0.960us        236800  
+              aten::_convolution         5.57%     104.316ms        97.39%        1.823s     701.157us          2600  
+                     aten::slice         3.67%      68.675ms         5.76%     107.732ms       0.455us        236800  
+                     aten::empty         2.90%      54.192ms         2.90%      54.192ms       0.217us        249200  
+                      aten::view         2.52%      47.149ms         2.52%      47.149ms       0.382us        123400  
+                   aten::resize_         2.28%      42.643ms         2.28%      42.643ms       0.354us        120450  
+                aten::as_strided         2.09%      39.093ms         2.09%      39.093ms       0.165us        237000  
+               aten::thnn_conv2d         1.91%      35.710ms        79.38%        1.486s      12.335us        120450  
+         aten::native_batch_norm         1.18%      22.067ms         1.29%      24.183ms      14.225us          1700  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.872s
+
+
+-- efficientnet_b0 --
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+      aten::_slow_conv2d_forward        70.55%        3.740s        78.20%        4.146s      12.307us        336850  
+                    aten::narrow         6.36%     337.283ms        12.25%     649.202ms       0.973us        667200  
+              aten::_convolution         5.53%     292.972ms        98.17%        5.205s       1.285ms          4050  
+                     aten::slice         3.83%     203.198ms         5.88%     311.919ms       0.468us        667200  
+                     aten::empty         2.84%     150.560ms         2.84%     150.560ms       0.220us        685700  
+                      aten::view         2.51%     133.270ms         2.51%     133.270ms       0.390us        341700  
+                   aten::resize_         2.32%     123.115ms         2.32%     123.115ms       0.365us        336850  
+                aten::as_strided         2.05%     108.755ms         2.05%     108.755ms       0.163us        667300  
+               aten::thnn_conv2d         1.91%     101.511ms        80.11%        4.247s      12.609us        336850  
+         aten::native_batch_norm         0.75%      39.523ms         0.80%      42.627ms      17.399us          2450  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 5.301s
+
