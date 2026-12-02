@@ -1,15 +1,16 @@
 # Deviation: M1 v3 eager-weights and input-source fix (recorded 2026-11-20, before any M1 session data)
 
 (a) The first complete session-1 attempt (v2, commit 2e645f8) voided itself
-after 17 of 23 conditions: `from train_baseline import build_model` raised
+after 16 of 23 conditions: `from train_baseline import build_model` raised
 `ModuleNotFoundError: No module named 'train_baseline'` because neither
 entry script (`m1_session_runner.py`, `m1_condition_runner.py`) added the
 repo root to `sys.path` -- only their own `scripts/m1/` directory, where
 `train_baseline.py` does not live. This branch runs only for `fp32_eager`
 (the one condition with no checkpoint file), so all three `fp32_eager`
 conditions voided identically; the >2-void rule then aborted the session.
-14 conditions ran cleanly; 6 (one per remaining `fp32_eager` x86-vs-M1
-condition-list position) never ran.
+13 conditions ran cleanly (verified: 13 `raw_powermetrics.txt` files in
+`archive/m1_void_attempts_2026-11.tar.gz`); 7 (one per remaining `fp32_eager`
+x86-vs-M1 condition-list position) never ran.
 
 (b) Before this fix, the `fp32_eager` branch called `build_model(arch)`
 with no seeding at all, so it would have produced PyTorch's default
