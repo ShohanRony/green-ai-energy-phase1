@@ -1,0 +1,158 @@
+=== Environment ===
+R version: R version 4.3.3 (2024-02-29)
+lme4 version: 1.1.35.1
+lmerTest version: 3.1.3
+
+=== 3a. Sensitivity & Secondary Fits (rq2_gap_model.R) ===
+-- fit_sensitivity_free_intercept --
+beta_hat (log_mac slope): 0.55544197
+se: 0.00707112
+df: 50.0000
+t_stat (H0: beta >= 1): -62.86951969
+p_one_sided: 1.47108202e-49
+
+-- fit_anchored_slopes --
+mean_slope: 0.56156353
+se: 0.00286963
+df: 51.0000
+ci_lower (95%): 0.55580251
+ci_upper (95%): 0.56732454
+t_stat (H0: mean_slope >= 1): -152.78517504
+p_one_sided: 7.51935718e-70
+
+=== 3b. Diagnostics (rq2_diagnostics.R) ===
+Note: No column adaptation required: h2_input.csv already provides required columns (session, model, state, log_ratio, log_mac).
+
+-- fit_curvature_diagnostic --
+quad_estimate: 0.08480531
+quad_se: 0.00928190
+quad_df: 49.0000
+quad_ci_lower (95%): 0.06615263
+quad_ci_upper (95%): 0.10345798
+lrt_chisq: 53.70822567
+lrt_df: 1
+lrt_p: 2.32587421e-13
+converged: TRUE
+singular: TRUE
+n_obs: 54
+n_sessions: 6
+n_models: 3
+
+-- fit_heterogeneity_diagnostic --
+per_model slopes:
+  model                slope        se           df       ci_lower     ci_upper    
+  efficientnet_b0      0.56796385   0.01137826   48.00    0.54508633   0.59084138  
+  mobilenet_v3_small   0.58237142   0.01194773   48.00    0.55834889   0.60639394  
+  resnet18             0.52742329   0.00990877   48.00    0.50750038   0.54734620  
+lrt_chisq: 14.06983837
+lrt_df: 2
+lrt_p: 8.80589325e-04
+converged: TRUE
+singular: TRUE
+n_obs: 54
+n_sessions: 6
+n_models: 3
+
+=== 3c. bnrecal Subset Fit (fit_h2_gap_model) ===
+Note: 6 conditions exist (3 missing by design under BNRECAL_SKIP).
+converged: TRUE
+singular: FALSE
+complete_design: FALSE
+error: Not all 9 cells are present in the data to compute the equal-weight mean
+
+=== 3d. Decision Rule D2r1 (FP32-TS vs FP32-eager TOST) ===
+Equivalence margin: log(1.05) = +/-0.04879016, df = 5, SD threshold = 0.0593
+Architecture: resnet18
+  n_sessions: 6
+  mean log ratio: -0.04611637
+  sd: 0.00083728
+  90% CI: [ -0.04680514 , -0.04542759 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+  sd <= 0.0593 threshold: 0.00083728 <= 0.0593 is TRUE
+
+Architecture: mobilenet_v3_small
+  n_sessions: 6
+  mean log ratio: -0.01428121
+  sd: 0.00664654
+  90% CI: [ -0.01974892 , -0.00881350 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+  sd <= 0.0593 threshold: 0.00664654 <= 0.0593 is TRUE
+
+Architecture: efficientnet_b0
+  n_sessions: 6
+  mean log ratio: -0.00454058
+  sd: 0.00615092
+  90% CI: [ -0.00960057 , 0.00051942 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+  sd <= 0.0593 threshold: 0.00615092 <= 0.0593 is TRUE
+
+=== 3e. Decision Rule D3r1 (Weight Dependence: bnrecal vs zero-finetune TOST) ===
+Equivalence margin: log(1.05) = +/-0.04879016, df = 5
+Pair: resnet18_pruned30_bnrecal vs resnet18_pruned30
+  n_sessions: 6
+  mean log ratio: -0.00217576
+  sd: 0.00274344
+  90% CI: [ -0.00443262 , 0.00008110 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Pair: resnet18_pruned50_bnrecal vs resnet18_pruned50
+  n_sessions: 6
+  mean log ratio: -0.00402176
+  sd: 0.00463612
+  90% CI: [ -0.00783562 , -0.00020790 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Pair: resnet18_pruned70_bnrecal vs resnet18_pruned70
+  n_sessions: 6
+  mean log ratio: -0.00131263
+  sd: 0.00337470
+  90% CI: [ -0.00408879 , 0.00146353 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Pair: mobilenet_v3_small_pruned30_bnrecal vs mobilenet_v3_small_pruned30
+  n_sessions: 6
+  mean log ratio: 0.00209812
+  sd: 0.00718794
+  90% CI: [ -0.00381497 , 0.00801121 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Pair: efficientnet_b0_pruned30_bnrecal vs efficientnet_b0_pruned30
+  n_sessions: 6
+  mean log ratio: -0.00073152
+  sd: 0.00742755
+  90% CI: [ -0.00684172 , 0.00537869 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Pair: efficientnet_b0_pruned50_bnrecal vs efficientnet_b0_pruned50
+  n_sessions: 6
+  mean log ratio: 0.00492914
+  sd: 0.00855842
+  90% CI: [ -0.00211136 , 0.01196964 ]
+  bounded within [-log(1.05), +log(1.05)]: TRUE
+
+Overall D3r1 verdict (YES only if all 6 are bounded): YES
+
+=== 3f. Section 6 Per-State Ratios (relative to same-session arch fp32_ts) ===
+Geometric mean over 6 sessions, 95% t-interval on log r (df = 5), exp transformed.
+
+condition                            model              n    geom_mean_r  ci_lower_95  ci_upper_95  mean_log_r   se_log_r    
+efficientnet_b0_fp32_eager           efficientnet_b0    6    1.004551     0.998087     1.011056     0.004541     0.002511    
+efficientnet_b0_int8                 efficientnet_b0    6    0.024398     0.024005     0.024798     -3.713241    0.006325    
+efficientnet_b0_pruned30             efficientnet_b0    6    0.700285     0.695699     0.704902     -0.356268    0.002556    
+efficientnet_b0_pruned30_bnrecal     efficientnet_b0    6    0.699773     0.694458     0.705129     -0.356999    0.002966    
+efficientnet_b0_pruned50             efficientnet_b0    6    0.500099     0.497016     0.503201     -0.692949    0.002405    
+efficientnet_b0_pruned50_bnrecal     efficientnet_b0    6    0.502570     0.499136     0.506028     -0.688019    0.002667    
+efficientnet_b0_pruned70             efficientnet_b0    6    0.304172     0.301481     0.306888     -1.190161    0.003458    
+mobilenet_v3_small_fp32_eager        mobilenet_v3_small 6    1.014384     1.007333     1.021484     0.014281     0.002713    
+mobilenet_v3_small_pruned30          mobilenet_v3_small 6    0.706716     0.700561     0.712926     -0.347126    0.003403    
+mobilenet_v3_small_pruned30_bnrecal  mobilenet_v3_small 6    0.708201     0.705330     0.711083     -0.345028    0.001580    
+mobilenet_v3_small_pruned50          mobilenet_v3_small 6    0.510698     0.507189     0.514231     -0.671977    0.002682    
+mobilenet_v3_small_pruned70          mobilenet_v3_small 6    0.313188     0.310991     0.315400     -1.160953    0.002738    
+resnet18_fp32_eager                  resnet18           6    1.047196     1.046277     1.048117     0.046116     0.000342    
+resnet18_int8                        resnet18           6    1.376325     1.371315     1.381353     0.319417     0.001419    
+resnet18_pruned30                    resnet18           6    0.673660     0.670773     0.676558     -0.395030    0.001670    
+resnet18_pruned30_bnrecal            resnet18           6    0.672195     0.667927     0.676491     -0.397206    0.002478    
+resnet18_pruned50                    resnet18           6    0.430072     0.426781     0.433388     -0.843804    0.002988    
+resnet18_pruned50_bnrecal            resnet18           6    0.428345     0.426494     0.430204     -0.847826    0.001685    
+resnet18_pruned70                    resnet18           6    0.273396     0.272710     0.274083     -1.296834    0.000977    
+resnet18_pruned70_bnrecal            resnet18           6    0.273037     0.272297     0.273780     -1.298147    0.001057    

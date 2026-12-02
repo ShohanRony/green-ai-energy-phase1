@@ -1,0 +1,43 @@
+=== Environment ===
+R version: R version 4.3.3 (2024-02-29)
+lme4 version: 1.1.35.1
+lmerTest version: 3.1.3
+
+=== Primary H2 Test (fit_h2_primary) ===
+primary_method: session_mean_t
+complete_design: TRUE
+estimate (mean d): 0.60227976
+se: 0.00074832
+df: 5.0000
+p_one_sided (H0: mean d <= 0 vs H1: mean d > 0): 2.81000879e-14
+ci_lower (95%): 0.60035614
+ci_upper (95%): 0.60420337
+exp_estimate: 1.82627753
+exp_ci_lower: 1.82276785
+exp_ci_upper: 1.82979396
+
+=== Cross-Check Mixed Model (fit_h2_gap_model) ===
+converged: FALSE
+singular: FALSE
+complete_design: TRUE
+mu_hat (equal-weight contrast): 0.60227976
+se: 0.00112449
+df: 14.9992
+p_one_sided: 7.85434324e-34
+ci_lower (95%): 0.59988295
+ci_upper (95%): 0.60467657
+exp_mu_hat: 1.82627753
+exp_ci_lower: 1.82190553
+exp_ci_upper: 1.83066002
+
+=== Per-Cell Descriptive Statistics (95% t-interval over sessions) ===
+cell                                mean_d     se         df   ci_lower     ci_upper     exp_mean_d   exp_ci_lower exp_ci_upper
+resnet18_pruned30                   0.330640   0.001670   5    0.326346     0.334934     1.391859     1.385895     1.397848    
+resnet18_pruned50                   0.534522   0.002988   5    0.526841     0.542203     1.706633     1.693575     1.719792    
+resnet18_pruned70                   1.111112   0.000977   5    1.108600     1.113623     3.037733     3.030115     3.045371    
+mobilenet_v3_small_pruned30         0.282108   0.003403   5    0.273360     0.290856     1.325922     1.314374     1.337572    
+mobilenet_v3_small_pruned50         0.502437   0.002682   5    0.495542     0.509332     1.652745     1.641388     1.664180    
+mobilenet_v3_small_pruned70         0.864001   0.002738   5    0.856962     0.871040     2.372634     2.355992     2.389394    
+efficientnet_b0_pruned30            0.305381   0.002556   5    0.298810     0.311952     1.357142     1.348254     1.366089    
+efficientnet_b0_pruned50            0.551846   0.002405   5    0.545663     0.558030     1.736456     1.725752     1.747227    
+efficientnet_b0_pruned70            0.938471   0.003458   5    0.929582     0.947359     2.556069     2.533450     2.578889    
