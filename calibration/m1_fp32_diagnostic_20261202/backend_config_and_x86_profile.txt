@@ -1,0 +1,60 @@
+=== Mac (torch.__config__.show() + backend flags) ===
+PyTorch built with:
+  - GCC 4.2
+  - C++ Version: 201703
+  - clang 15.0.0
+  - OpenMP 201811
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: NO AVX
+  - Build settings: BLAS_INFO=accelerate, BUILD_TYPE=Release, COMMIT_SHA=e2d141dbde55c2a4370fac5165b0561b6af4798b, CXX_COMPILER=/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_PYTORCH_QNNPACK -DAT_BUILD_ARM_VEC256_WITH_SLEEF -DUSE_XNNPACK -DUSE_PYTORCH_METAL_EXPORT -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DUSE_COREML_DELEGATE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=braced-scalar-init -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wvla-extension -Wsuggest-override -Wnewline-eof -Winconsistent-missing-override -Winconsistent-missing-destructor-override -Wno-pass-failed -Wno-error=old-style-cast -Wconstant-conversion -Qunused-arguments -fcolor-diagnostics -faligned-new -fno-math-errno -fno-trapping-math -Werror=format -DUSE_MPS -Wno-missing-braces, LAPACK_INFO=accelerate, TORCH_VERSION=2.7.1, USE_CUDA=OFF, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_EIGEN_FOR_BLAS=ON, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=OFF, USE_MKLDNN=OFF, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF,
+
+mkldnn False True
+nnpack True
+
+=== Laptop x86 venv (torch.__config__.show() + backend flags) ===
+PyTorch built with:
+  - GCC 11.2
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=e2d141dbde55c2a4370fac5165b0561b6af4798b, CUDA_VERSION=11.8, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/gcc-toolset-11/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=1 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.7.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF,
+
+mkldnn True True
+nnpack True
+
+=== Laptop profiler (CPU, 4 threads, top 5 self-CPU ops, fp32_ts checkpoints, real CIFAR-10 image, batch 1) ===
+
+-- resnet18 --
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls
+        aten::mkldnn_convolution        46.81%     104.403ms        47.40%     105.711ms     192.202us           550
+      aten::_slow_conv2d_forward        41.05%      91.554ms        41.44%      92.407ms     205.350us           450
+         aten::native_batch_norm         2.68%       5.987ms         3.53%       7.883ms       7.883us          1000
+                aten::clamp_min_         1.71%       3.812ms         1.71%       3.812ms       4.484us           850
+                      aten::add_         1.39%       3.109ms         1.39%       3.109ms       7.773us           400
+Self CPU time total: 223.015ms
+
+-- mobilenet_v3_small --
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls
+        aten::mkldnn_convolution        34.57%      25.796ms        36.38%      27.147ms      49.358us           550
+      aten::_slow_conv2d_forward        13.36%       9.971ms        18.28%      13.637ms       6.652us          2050
+         aten::native_batch_norm        10.13%       7.558ms        14.35%      10.704ms       6.297us          1700
+              aten::_convolution         6.67%       4.974ms        62.54%      46.665ms      17.948us          2600
+                     aten::empty         5.50%       4.105ms         5.50%       4.105ms       0.306us         13400
+Self CPU time total: 74.612ms
+
+Conclusion: x86 dispatches most convolutions through aten::mkldnn_convolution
+(46.8% resnet18, 34.6% mobilenet_v3_small of self CPU time), with
+aten::_slow_conv2d_forward still present for some layers (41.0% and 13.4%
+respectively). M1's PyTorch 2.7.1 macOS arm64 wheel has USE_MKLDNN=OFF and
+mkldnn.is_available()=False -- there is no oneDNN backend at all on that
+build, so every M1 convolution runs via aten::_slow_conv2d_forward,
+unconditionally.
