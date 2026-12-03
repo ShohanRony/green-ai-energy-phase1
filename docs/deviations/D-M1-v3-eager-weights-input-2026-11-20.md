@@ -64,5 +64,5 @@ respectively -- chance level for 10 classes, as expected under the
 confirmed design (fp32_eager mirrors x86's seeded-random, timing-only
 baseline; it is not meant to match fp32_ts's accuracy).
 
-The v2 session-1 output (17 conditions, 3 of them voided on
+The v2 session-1 output (16 conditions attempted, 3 of them voided on
 ModuleNotFoundError) is void and is kept, not used as data.
