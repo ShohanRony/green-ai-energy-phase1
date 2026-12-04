@@ -18,7 +18,10 @@ planned" and "which were noticed afterward" stay separable in the eventual write
   than the near-twin variant** (SIMD-width alignment should let the CPU's vectorized kernels
   run at full width more often, using less energy per MAC than an off-width channel count
   forces). **Main comparison: aligned vs. near-twin** (same architecture, channel counts
-  differing by exactly 1 per layer, MACs matched within 2% — see section 2). The existing
+  differing by exactly 1 per layer, MACs matched within 3% — see section 2). **Tolerance
+  relaxed from 2% to 3% before any data.** d normalises by the MAC ratio, and a partial
+  near-twin (stages 1-2 only) would leave most channels aligned and could not test alignment.
+  The existing
   misaligned `pruned30` checkpoint is kept as a **secondary** reference point, not the main
   comparison, since its MACs and its channel misalignment both differ from the aligned variant
   simultaneously, confounding which property drives any energy difference.
@@ -61,17 +64,11 @@ Per session, **25 conditions** total (revised from the first draft's 22 — see 
   divisible by 8). MACs = 265,271,720. Saved to `models/resnet18_pruned30_aligned.pt`,
   sha256 `62ee98babd2eb5b0657953fbf8534ea82a585a2b38882414a440dbae14fbd039`.
 - `resnet18_pruned30_near_twin` — second `MagnitudePruner` pass on the aligned model, seed
-  2026, removing exactly 1 output channel from every conv layer in stages 1 and 2 (stages 3
-  and 4 left unchanged — see note below). Channels: `conv1`/`layer1.*` = 39, `layer2.*` = 87,
-  `layer3.*` = 184 (unchanged), `layer4.*` = 376 (unchanged). MACs = 260,653,736 (1.741% below
-  aligned — within the 2% requirement). Saved to `models/resnet18_pruned30_near_twin.pt`,
-  sha256 `46714656918c768fa6694a8e9d62a5a0d0de1e9d15e6cd0dec5432cb8ad58f68`.
-  **Note on scope:** removing 1 channel from *every* conv layer in *all four* stages (the
-  literal "39/87/183/375" pattern) gives MACs = 259,548,381, a **2.158%** difference from
-  aligned — over the 2% requirement. Restricting the 1-channel removal to stages 1-2 only
-  (leaving 3-4 at the aligned width) was the closest variant found that still satisfies the
-  requirement (1.741%); the 2% constraint took priority over matching the illustrative
-  "one-less-everywhere" example exactly.
+  2026, removing exactly 1 output channel from **every conv layer in all four stages**.
+  Channels: `conv1`/`layer1.*` = 39, `layer2.*` = 87, `layer3.*` = 183, `layer4.*` = 375 (every
+  stage off by exactly 1 from aligned). MACs = 259,548,381 (2.158% below aligned — within the
+  3% requirement). Saved to `models/resnet18_pruned30_near_twin.pt`,
+  sha256 `ee4f155ac730d21d096acdb57fe4a4297ce0a383e5a7e4cc0949c2153eb41681`.
 - `resnet18_pruned30` — the existing misaligned checkpoint (secondary reference, see section
   1). Channels: `conv1`/`layer1.*` = 44, `layer2.*` = 89, `layer3.*` = 179, `layer4.*` = 358.
   MACs = 270,252,930. Measured fresh in this session (not reused from Stage 5).
