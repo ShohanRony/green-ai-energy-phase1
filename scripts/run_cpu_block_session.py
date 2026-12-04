@@ -71,14 +71,20 @@ def checkpoint_for(arch, condition):
     return f'{arch}_{condition}.pt'
 
 
-def pilot_args_for(arch, condition, out_dir, checkpoints_dir):
+def pilot_args_for(arch, condition, out_dir, checkpoints_dir, size=32, threads=4):
     """Translate one (arch, condition) pair into the pilot.py invocation that measures it.
     Always passes --arch {arch} for every condition. fp32_eager builds fresh; every other
-    condition loads a checkpoint."""
+    condition loads a checkpoint. size/threads default to the registered Stage 5 values
+    (32 px, 4 threads, matching pilot.py's own --threads default) -- with both left at
+    default, the argument list is unchanged from before this function took these parameters.
+    E1 passes other values explicitly; --threads is only added to the argument list when it
+    differs from pilot.py's default of 4, so the registered Stage 5 invocation is untouched."""
     args = ['--device', 'cpu', '--out', str(out_dir), '--cpu-affinity', 'pcores',
-            '--sizes', '32', '--batches', '1',
+            '--sizes', str(size), '--batches', '1',
             '--max-uptime-min', '180',
             '--arch', arch]
+    if threads != 4:
+        args += ['--threads', str(threads)]
     ckpt_name = checkpoint_for(arch, condition)
     if ckpt_name is not None:
         args += ['--checkpoint', str(Path(checkpoints_dir) / ckpt_name)]

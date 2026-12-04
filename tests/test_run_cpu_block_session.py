@@ -85,6 +85,27 @@ class SessionOrderTests(unittest.TestCase):
 
 
 class PilotArgsTests(unittest.TestCase):
+    def test_default_size_and_threads_reproduce_pre_existing_argument_list(self):
+        """size/threads were added as optional params; the default call (no size/threads
+        passed) must produce exactly the argument list pilot_args_for() built before those
+        parameters existed."""
+        pre_existing_args = [
+            '--device', 'cpu', '--out', '/tmp/out', '--cpu-affinity', 'pcores',
+            '--sizes', '32', '--batches', '1',
+            '--max-uptime-min', '180',
+            '--arch', 'resnet18',
+            '--checkpoint', 'checkpoints/resnet18_fp32_ts.pt',
+        ]
+        args = runner_mod.pilot_args_for('resnet18', 'fp32_ts', '/tmp/out', 'checkpoints')
+        self.assertEqual(args, pre_existing_args)
+
+    def test_non_default_size_and_threads_are_passed_through(self):
+        args = runner_mod.pilot_args_for('resnet18', 'fp32_ts', '/tmp/out', 'checkpoints', size=224, threads=1)
+        self.assertIn('--sizes', args)
+        self.assertEqual(args[args.index('--sizes') + 1], '224')
+        self.assertIn('--threads', args)
+        self.assertEqual(args[args.index('--threads') + 1], '1')
+
     def test_fp32_eager_uses_arch_not_checkpoint(self):
         args = runner_mod.pilot_args_for('resnet18', 'fp32_eager', '/tmp/out', '/tmp/ckpt')
         self.assertIn('--arch', args)
