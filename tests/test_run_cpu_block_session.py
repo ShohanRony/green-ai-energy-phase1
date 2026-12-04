@@ -385,3 +385,89 @@ class SessionCheckpointPreflightTests(unittest.TestCase):
 
 
 
+
+
+class E1ConditionListTests(unittest.TestCase):
+    """E1_CONDITIONS must match docs/exploratory_E1_plan.md section 2 exactly: 25 entries,
+    these exact (name, size, threads) triples, nothing else."""
+
+    EXPECTED = {
+        ('resnet18_pruned30_aligned', 32, 4),
+        ('resnet18_pruned30_near_twin', 32, 4),
+        ('resnet18_pruned30', 32, 4),
+        ('resnet18_fp32_ts', 32, 4),
+        ('mobilenet_v3_small_fp32_ts', 32, 4),
+        ('efficientnet_b0_fp32_ts', 32, 4),
+        ('resnet18_pruned30_ft', 32, 4),
+        ('mobilenet_v3_small_pruned30_ft', 32, 4),
+        ('efficientnet_b0_pruned30_ft', 32, 4),
+        ('mobilenet_v3_small_pruned30', 32, 4),
+        ('efficientnet_b0_pruned30', 32, 4),
+        ('resnet18_fp32_ts_64px', 64, 4),
+        ('resnet18_fp32_ts_128px', 128, 4),
+        ('resnet18_fp32_ts_224px', 224, 4),
+        ('resnet18_pruned30_64px', 64, 4),
+        ('resnet18_pruned30_128px', 128, 4),
+        ('resnet18_pruned30_224px', 224, 4),
+        ('efficientnet_b0_fp32_ts_64px', 64, 4),
+        ('efficientnet_b0_fp32_ts_128px', 128, 4),
+        ('efficientnet_b0_fp32_ts_224px', 224, 4),
+        ('efficientnet_b0_pruned30_64px', 64, 4),
+        ('efficientnet_b0_pruned30_128px', 128, 4),
+        ('efficientnet_b0_pruned30_224px', 224, 4),
+        ('resnet18_fp32_ts_1thread', 32, 1),
+        ('resnet18_pruned30_1thread', 32, 1),
+    }
+
+    def test_exactly_25_conditions(self):
+        self.assertEqual(len(runner_mod.E1_CONDITIONS), 25)
+
+    def test_matches_plan_section_2_exactly(self):
+        actual = {(c['name'], c['size'], c['threads']) for c in runner_mod.E1_CONDITIONS}
+        self.assertEqual(actual, self.EXPECTED)
+
+    def test_names_are_unique(self):
+        names = [c['name'] for c in runner_mod.E1_CONDITIONS]
+        self.assertEqual(len(names), len(set(names)))
+
+
+class E1SessionOrderTests(unittest.TestCase):
+    def test_same_session_same_order_deterministic(self):
+        order_a = [c['name'] for c in runner_mod.e1_session_order(1)]
+        order_b = [c['name'] for c in runner_mod.e1_session_order(1)]
+        self.assertEqual(order_a, order_b)
+
+    def test_different_sessions_different_order(self):
+        order_1 = [c['name'] for c in runner_mod.e1_session_order(1)]
+        order_2 = [c['name'] for c in runner_mod.e1_session_order(2)]
+        order_3 = [c['name'] for c in runner_mod.e1_session_order(3)]
+        self.assertNotEqual(order_1, order_2)
+        self.assertNotEqual(order_2, order_3)
+        self.assertNotEqual(order_1, order_3)
+
+    def test_order_is_a_permutation_of_all_25(self):
+        order = runner_mod.e1_session_order(1)
+        self.assertEqual({c['name'] for c in order}, {c['name'] for c in runner_mod.E1_CONDITIONS})
+
+    def test_seed_is_5000_plus_session_number(self):
+        import random
+        expected = list(runner_mod.E1_CONDITIONS)
+        random.Random(runner_mod.E1_SEED_BASE + 1).shuffle(expected)
+        actual = runner_mod.e1_session_order(1)
+        self.assertEqual([c['name'] for c in actual], [c['name'] for c in expected])
+
+
+class E1OutputPathTests(unittest.TestCase):
+    def test_run_e1_session_rejects_results_stage5_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaisesRegex(AssertionError, "results_stage5"):
+                runner_mod.run_e1_session(
+                    1, Path(td) / 'results_stage5' / 'cpu' / 'session_01',
+                    governor_check=lambda: None,
+                    checkpoint_preflight=lambda repo_root: None,
+                )
+
+    def test_dry_run_path_never_contains_results_stage5(self):
+        output = runner_mod.e1_dry_run(1, 'results_e1/session_01')
+        self.assertNotIn('results_stage5', output)
+        self.assertIn('results_e1', output)
