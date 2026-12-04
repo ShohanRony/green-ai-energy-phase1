@@ -110,9 +110,8 @@ warm repeats until the stopping rule triggers, `window_s = 5`).
 ## 3. Analysis per arm
 
 For every arm, the quantity analyzed is the same gap statistic the registered primary test
-uses: `d = log(energy ratio) - log(MAC ratio)` (alignment, resolution, _ft) or the raw log
-energy ratio (threads, since MACs are identical between the 1- and 4-thread runs of the same
-checkpoint).
+uses: `d = log(energy ratio) - log(MAC ratio)` (alignment, resolution, _ft) (threads: the
+difference d(1 thread) - d(4 threads), see the threads rule below).
 
 - **Per-session values**, then the **mean across 3 sessions with a 95% t-CI (df=2)**, same
   convention as the registered primary test (session-mean t) but with n=3 instead of n=6.
@@ -205,8 +204,8 @@ Computed with the registered accuracy method (`analysis/accuracy_table.py`'s `wi
 `exact_mcnemar`, `determine_tier`, reference = same model's `fp32_cpu` predictions, n=10,000
 CIFAR-10 test set) — **no new inference needed**; `results_accuracy/*_ft_preds.npy` already
 exist for all 9 states and are already included in `analysis/accuracy_table.py`'s
-`SECONDARY_STATES` list (`is_primary=False`, "not in the x86-CPU energy block"). See Part A.1
-below for the current numbers; this section of the plan exists so the eventual E1 write-up
+`SECONDARY_STATES` list (`is_primary=False`, "not in the x86-CPU energy block"). Current
+numbers: `analysis/results/accuracy_table_output.txt`; this section of the plan exists so the eventual E1 write-up
 cites the pre-existing, already-registered-method accuracy numbers rather than recomputing them
 ad hoc alongside the new energy data.
 
