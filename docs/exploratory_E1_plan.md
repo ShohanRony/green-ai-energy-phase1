@@ -128,22 +128,78 @@ checkpoint).
     CI includes 0. The misaligned `pruned30` checkpoint is reported alongside both (secondary),
     not used to decide support/no-support, since it differs from aligned in both channel
     alignment and MACs simultaneously.
-  - **Resolution:** *support* if the mean d at 224 px is below the mean d at 64 px for both
-    architectures and both states, with non-overlapping 95% CIs. *No support* if the ordering
-    reverses for either architecture/state with non-overlapping CIs. *Inconclusive* otherwise
-    (including any case where the CIs overlap).
-  - **_ft:** *support* if each `_ft` state's energy is within 2% of its non-ft twin's energy
-    (same session, same architecture) and the 95% CI of the percent difference includes 0.
-    *No support* if the CI excludes 0 and the point estimate is outside 2%. *Inconclusive* if
-    the CI includes 0 but the point estimate itself is outside 2% (wide CI, can't rule out a
-    real difference either way), or vice versa.
-  - **Threads:** no support/no-support framing (no prediction was stated) — report the mean
-    log energy ratio (1-thread / 4-thread) with its 95% CI (df=2) and state plainly whether the
-    CI includes or excludes 0, without calling either outcome a confirmation.
+  - **Resolution:** d is computed for `pruned30` only (vs `fp32_ts` at the SAME resolution and
+    threads), using MAC counts computed at that resolution (thop, same method as Step 1c;
+    report the MAC ratios — see section 6). Main comparison per architecture: paired
+    difference d(224) - d(64) by session, mean with 95% t-CI (df=2). *Support:* the CI is
+    below 0 for BOTH ResNet-18 and EfficientNet-B0. *No support:* the CI is above 0 for either.
+    *Inconclusive* otherwise. d(128) is reported descriptively.
+  - **_ft:** per `_ft` state, the log energy ratio `ln(E_ft/E_twin)` per session; mean with 90%
+    t-CI (df=2) (TOST, same approach as D2r1). *Support (equivalent):* the 90% CI lies entirely
+    within +/-ln(1.02). *No support (different):* the 90% CI lies entirely outside +/-ln(1.02).
+    *Inconclusive* otherwise. Decided separately for each of the 3 states.
+  - **Threads:** gap difference = d(1 thread) - d(4 threads) for `resnet18_pruned30`, each d vs
+    `resnet18_fp32_ts` at the same thread count, paired by session; mean with 95% t-CI (df=2),
+    descriptive only. The raw 1-/4-thread energy ratios of both models are also reported.
 
 ---
 
-## 4. Accuracy for all 9 `_ft` states
+## 4. Condition order
+
+Condition order is randomised independently per session with seed `5000 + session_number`,
+using the same randomisation function Stage 5 uses: `session_order()` in
+`scripts/run_cpu_block_session.py` (`random.Random(seed_base + session_n).shuffle(pairs)`;
+Stage 5 itself uses `CONDITION_SEED_BASE = 3000`, E1 uses `5000` — a distinct seed family, same
+reasoning `CONDITION_SEED_BASE`'s own comment gives for why it differs from the checkpoint seed
+(2026) and the P8/series-R seed families: never confusable with another family's provenance).
+
+Each `fp32_ts` baseline is measured in the same session as the states it normalises (i.e. a
+session that includes any `resnet18` state also includes `resnet18_fp32_ts` in that same
+session; likewise for `mobilenet_v3_small` and `efficientnet_b0`) — consistent with section 2's
+"fresh per-session baselines" rule.
+
+**x86 thermal-flag threshold:** `T_mhz = 3952.07`, the same value Stage 5 uses (unchanged for
+E1 — same CPU, same calibration). Source: `config/thermal_thresholds.json`; derivation
+documented in `docs/stage5_analysis_plan.md` line 1704 ("T = 3952.07 MHz = 0.90 x pooled 5th
+percentile (4391.19 MHz) of the busy-core mean over calibration windows with no core-throttle
+increase. Calibration: `calibration/thermal_20261012`").
+
+---
+
+## 5. No multiplicity correction
+
+No multiplicity correction: E1 is exploratory. Each arm is reported separately.
+
+---
+
+## 6. MAC counts by resolution
+
+Computed now (thop, no measurement, same method as Step 1c's `exploratory_channel_structure.py`
+— eager reconstruction verified channel-identical to the committed checkpoints before trusting
+it for MAC counting) for the four resolution-arm states, so the resolution rule above
+(section 3) can cite exact MAC ratios per resolution rather than the 32 px value:
+
+| Architecture | Size | fp32_ts MACs | pruned30 MACs | MAC ratio |
+|---|---|---|---|---|
+| resnet18 | 32 | 557,889,024 | 270,252,930 | 0.484421 |
+| resnet18 | 64 | 2,231,539,200 | 1,080,999,906 | 0.484419 |
+| resnet18 | 128 | 8,926,139,904 | 4,323,987,810 | 0.484419 |
+| resnet18 | 224 | 27,336,291,840 | 13,242,204,546 | 0.484418 |
+| efficientnet_b0 | 32 | 34,383,104 | 17,953,295 | 0.522155 |
+| efficientnet_b0 | 64 | 135,581,696 | 70,860,671 | 0.522642 |
+| efficientnet_b0 | 128 | 540,376,064 | 282,490,175 | 0.522766 |
+| efficientnet_b0 | 224 | 1,653,560,576 | 864,471,311 | 0.522794 |
+
+The MAC ratio is essentially resolution-invariant for both architectures (resnet18: 0.484421 to
+0.484418 across 32-224 px; efficientnet_b0: 0.522155 to 0.522794) — expected, since this
+pruning removes a fixed fraction of channels regardless of input resolution, and MACs scale
+with spatial area in both the pruned and unpruned model alike. This means d's resolution trend
+(section 3) will be driven almost entirely by the energy ratio changing with resolution, not by
+the MAC ratio.
+
+---
+
+## 7. Accuracy for all 9 `_ft` states
 
 Computed with the registered accuracy method (`analysis/accuracy_table.py`'s `wilson_ci`,
 `exact_mcnemar`, `determine_tier`, reference = same model's `fp32_cpu` predictions, n=10,000
@@ -163,9 +219,9 @@ deployability bar, not that it restores a deployable model.
 
 ---
 
-## 5. Post-hoc labeling
+## 8. Post-hoc labeling
 
-Anything not pre-specified in sections 1-4 above — any additional comparison, any different
+Anything not pre-specified in sections 1-7 above — any additional comparison, any different
 support/no-support threshold, any additional condition beyond the 25 listed, any change to the
 3-session/df=2 design — is **labelled post-hoc in the paper** if it appears after E1 data exist.
 This plan is committed before any E1 measurement; the git commit timestamp is the pre-data
