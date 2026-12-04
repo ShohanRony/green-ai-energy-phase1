@@ -1,0 +1,40 @@
+EXPLORATORY (not registered): session-mean normality diagnostics
+
+Assumed SD derivation: docs/stage5_plan_v1.md section 4 states only that at a true mean
+d of 0.03, the primary test (one-sided t, df=5, n=6, alpha=0.05) detects the effect about
+45% of the time. Solving the noncentral-t power equation for SD given those four numbers:
+  implied assumed SD of session means = 0.041766
+  (cross-check: analysis/sessmean_sim.py scenario E reports sampling SD=0.0173 for the
+   session-mean-t estimator; 0.0173 * sqrt(6) = 0.042376, consistent)
+
+=== x86 ===
+  session means (n=6): ['0.83723007', '0.81990856', '0.83004912', '0.82117234', '0.82089653', '0.81407592']
+  Shapiro-Wilk: W=0.915661  p=0.474672
+  realised SD of session means: 0.008299
+  assumed SD (from plan's power statement): 0.041766
+  realised / assumed: 0.1987
+  QQ table (sample value, theoretical normal quantile, Blom's approximation):
+      0.81407592   -1.28155
+      0.81990856   -0.64335
+      0.82089653   -0.20189
+      0.82117234    0.20189
+      0.83004912    0.64335
+      0.83723007    1.28155
+
+=== m1 ===
+  session means (n=6): ['0.60160053', '0.60471764', '0.60166798', '0.60374357', '0.59947944', '0.60246939']
+  Shapiro-Wilk: W=0.971712  p=0.903732
+  realised SD of session means: 0.001833
+  assumed SD (from plan's power statement): 0.041766
+  realised / assumed: 0.0439
+  QQ table (sample value, theoretical normal quantile, Blom's approximation):
+      0.59947944   -1.28155
+      0.60160053   -0.64335
+      0.60166798   -0.20189
+      0.60246939    0.20189
+      0.60374357    0.64335
+      0.60471764    1.28155
+
+Caveat: n=6 gives Shapiro-Wilk (and any normality check) very little power to detect
+non-normality -- a non-significant p-value here is not evidence that the session means
+are normally distributed, only that the test could not rule out normality with 6 points.

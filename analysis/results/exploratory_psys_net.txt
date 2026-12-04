@@ -1,0 +1,22 @@
+EXPLORATORY (not registered): psys-net specification-curve points
+Fills Plan v1 section 8's (psys, fp32_ts, net) and (psys, fp32_eager, net), previously
+marked 'Unavailable' in analysis/run_sensitivity_part2.R, using the same idle-subtraction
+method already used for package net (above_idle_j), applied to cpu_psys_energy_j, which
+IS logged for idle_before/idle_after phases in every windows.csv.
+
+state                          (psys, fp32_ts, net) log_r   (psys, fp32_eager, net) log_r 
+resnet18_pruned30                                 -0.428319                      -0.475265
+resnet18_pruned50                                 -1.091614                      -1.138561
+resnet18_pruned70                                 -1.811858                      -1.858805
+resnet18_int8                                     -0.876107                      -0.923053
+mobilenet_v3_small_pruned30                       -0.093676                      -0.470620
+mobilenet_v3_small_pruned50                       -0.190078                      -0.567022
+mobilenet_v3_small_pruned70                       -0.288570                      -0.665514
+mobilenet_v3_small_int8                           -0.765497                      -1.142441
+efficientnet_b0_pruned30                          -0.224190                      -0.531935
+efficientnet_b0_pruned50                          -0.423491                      -0.731236
+efficientnet_b0_pruned70                          -0.574397                      -0.882142
+efficientnet_b0_int8                              -0.456741                      -0.764486
+
+(each value is the mean over 6 sessions of log(psys_net[state] / psys_net[baseline]);
+ matches the per-point log_r convention in analysis/run_sensitivity_part2.R's spec_defs loop)

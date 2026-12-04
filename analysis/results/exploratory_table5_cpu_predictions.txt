@@ -1,0 +1,23 @@
+EXPLORATORY (not registered): Table 5 pruned rows, GPU predictions (current/old) vs
+CPU predictions (new, available but not currently used for these 9 cells)
+n = 10000 (CIFAR-10 test set)
+
+model                state       old_acc%  new_acc%  old_%ref  new_%ref        old_tier        new_tier n_pred_diff
+resnet18             pruned30     64.8200   64.8200   69.6315   69.6315  not deployable  not deployable           1
+                                  Wilson old [0.6388,0.6575]  Wilson new [0.6388,0.6575]  McNemar old p=0.0000e+00 (b=203,c=3030)  McNemar new p=0.0000e+00 (b=203,c=3030)
+resnet18             pruned50     17.6100   17.6100   18.9172   18.9172  not deployable  not deployable           3
+                                  Wilson old [0.1688,0.1837]  Wilson new [0.1688,0.1837]  McNemar old p=0.0000e+00 (b=165,c=7713)  McNemar new p=0.0000e+00 (b=165,c=7713)
+resnet18             pruned70     10.3500   10.3500   11.1183   11.1183  not deployable  not deployable           0
+                                  Wilson old [0.0977,0.1096]  Wilson new [0.0977,0.1096]  McNemar old p=0.0000e+00 (b=107,c=8381)  McNemar new p=0.0000e+00 (b=107,c=8381)
+mobilenet_v3_small   pruned30     17.1600   17.1600   19.8519   19.8519  not deployable  not deployable           4
+                                  Wilson old [0.1643,0.1791]  Wilson new [0.1643,0.1791]  McNemar old p=0.0000e+00 (b=331,c=7259)  McNemar new p=0.0000e+00 (b=331,c=7259)
+mobilenet_v3_small   pruned50     10.0000   10.0000   11.5687   11.5687  not deployable  not deployable           0
+                                  Wilson old [0.0943,0.1060]  Wilson new [0.0943,0.1060]  McNemar old p=0.0000e+00 (b=298,c=7942)  McNemar new p=0.0000e+00 (b=298,c=7942)
+mobilenet_v3_small   pruned70     10.0000   10.0000   11.5687   11.5687  not deployable  not deployable           0
+                                  Wilson old [0.0943,0.1060]  Wilson new [0.0943,0.1060]  McNemar old p=0.0000e+00 (b=298,c=7942)  McNemar new p=0.0000e+00 (b=298,c=7942)
+efficientnet_b0      pruned30     60.2900   60.3000   67.8407   67.8519  not deployable  not deployable           1
+                                  Wilson old [0.5933,0.6124]  Wilson new [0.5934,0.6125]  McNemar old p=0.0000e+00 (b=298,c=3156)  McNemar new p=0.0000e+00 (b=299,c=3156)
+efficientnet_b0      pruned50     13.3500   13.3300   15.0219   14.9994  not deployable  not deployable           3
+                                  Wilson old [0.1270,0.1403]  Wilson new [0.1268,0.1401]  McNemar old p=0.0000e+00 (b=267,c=7819)  McNemar new p=0.0000e+00 (b=267,c=7821)
+efficientnet_b0      pruned70     10.0000   10.0000   11.2524   11.2524  not deployable  not deployable           0
+                                  Wilson old [0.0943,0.1060]  Wilson new [0.0943,0.1060]  McNemar old p=0.0000e+00 (b=253,c=8140)  McNemar new p=0.0000e+00 (b=253,c=8140)

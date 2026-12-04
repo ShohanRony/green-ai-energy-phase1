@@ -1,0 +1,18 @@
+EXPLORATORY (not registered): cross-block FP32-eager comparison (existing data only)
+
+Both styles exist for all three architectures. Verifying each file's own
+environment.json 'weights' field before using it (not assuming from directory naming):
+
+All weights fields confirmed as expected (see above for any exceptions).
+
+model                 trained_mJ_mean  trained_sd   random_mJ_mean   random_sd   diff_%
+resnet18                     195.5296      1.4091         194.1359      1.6284     0.72
+  trained 95% CI [194.0509, 197.0083] mJ   random 95% CI [192.4269, 195.8448] mJ
+mobilenet_v3_small            50.8913      0.9072          50.1891      0.8476     1.40
+  trained 95% CI [49.9392, 51.8433] mJ   random 95% CI [49.2995, 51.0786] mJ
+efficientnet_b0              109.0171      1.2639         109.5449      2.1265    -0.48
+  trained 95% CI [107.6907, 110.3435] mJ   random 95% CI [107.3132, 111.7766] mJ
+
+Context (from the external referee report, not re-derived here): claimed trained-vs-random
+values are 195.5 vs 194.1 (resnet18), 50.9 vs 50.2 (mobilenet_v3_small), 109.0 vs 109.5 (efficientnet_b0) mJ,
+'within 1.5% of the random-weight runs for all three architectures'. Compare against the computed values above.
