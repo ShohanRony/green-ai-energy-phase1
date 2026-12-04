@@ -1,0 +1,14 @@
+EXPLORATORY (not registered): primary d recomputed with net-of-idle energy
+Platform: m1
+idle_power_w = idle_j_mean/window_s (x86) or idle_power_w_mean (M1); time_per_image = 1/images_per_s_mean;
+net_j_per_image = gross_j_per_image_mean - idle_power_w * time_per_image
+(all source columns read from each condition's own summary.csv)
+
+Reproduction check: max relative difference between my net_j_per_image and
+gross_j_per_image_mean * above_idle_fraction_mean (the harness's own net-of-idle fraction):
+  6.353e-04
+
+Flagged cells (net energy <= 0): none
+
+d_net, ALL 9 cells (session means, n=6): mean=0.602308  95% CI [0.599763, 0.604853]  exp=1.826329
+d_net, functional cells only (dropping [('efficientnet_b0', 'pruned70'), ('mobilenet_v3_small', 'pruned50'), ('mobilenet_v3_small', 'pruned70'), ('resnet18', 'pruned70')]) (session means, n=6): mean=0.400035  95% CI [0.394230, 0.405839]  exp=1.491876

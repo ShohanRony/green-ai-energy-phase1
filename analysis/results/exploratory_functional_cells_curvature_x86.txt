@@ -1,0 +1,43 @@
+EXPLORATORY (not registered): out-of-sample / curvature checks, functional cells only
+Platform: x86
+Dropped chance-level cells: [('efficientnet_b0', 'pruned70'), ('mobilenet_v3_small', 'pruned50'), ('mobilenet_v3_small', 'pruned70'), ('resnet18', 'pruned70')]
+
+=== resnet18: functional points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
+  Out-of-sample (2-point line through the other two, predict the held-out point):
+    hold out pruned50   fit on ('fp32_ts', 'pruned30'): mean error = +49.78%  (95% CI +47.75% to +51.81%)
+    hold out pruned30   fit on ('fp32_ts', 'pruned50'): mean error = -17.80%  (95% CI -18.40% to -17.20%)
+    hold out fp32_ts    fit on ('pruned30', 'pruned50'): mean error = +38.33%  (95% CI +36.75% to +39.91%)
+
+  Power-law slope s (log E = c + s log M, OLS over all 3 points, 1 residual df):
+    mean=0.765580  95% CI [0.758755, 0.772405]
+
+  Segment log-log slopes (secant, per session then mean over 6 sessions, 95% CI t df=5):
+    fp32_ts->pruned30: mean=0.556236  95% CI [0.544385, 0.568087]
+    pruned30->pruned50: mean=1.006712  95% CI [0.993391, 1.020033]
+    difference (pruned30->pruned50 minus fp32_ts->pruned30): mean=0.450476  95% CI [0.429345, 0.471607]  (CI excludes 0: segments differ)
+
+=== mobilenet_v3_small: functional points = ['fp32_ts', 'pruned30'] (2 points) ===
+  Only 2 points -> a line is fit exactly (0 residual df). No out-of-sample check and
+  no curvature statement is possible with 2 points: any 2 points lie on some line.
+  Single log-log secant slope (fp32_ts->pruned30): mean=0.147281  95% CI [0.109826, 0.184736]
+
+=== efficientnet_b0: functional points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
+  Out-of-sample (2-point line through the other two, predict the held-out point):
+    hold out pruned50   fit on ('fp32_ts', 'pruned30'): mean error = +8.29%  (95% CI +6.45% to +10.12%)
+    hold out pruned30   fit on ('fp32_ts', 'pruned50'): mean error = -4.62%  (95% CI -5.59% to -3.65%)
+    hold out fp32_ts    fit on ('pruned30', 'pruned50'): mean error = +11.71%  (95% CI +9.20% to +14.22%)
+
+  Power-law slope s (log E = c + s log M, OLS over all 3 points, 1 residual df):
+    mean=0.326144  95% CI [0.310395, 0.341893]
+
+  Segment log-log slopes (secant, per session then mean over 6 sessions, 95% CI t df=5):
+    fp32_ts->pruned30: mean=0.317426  95% CI [0.296829, 0.338023]
+    pruned30->pruned50: mean=0.336461  95% CI [0.312025, 0.360897]
+    difference (pruned30->pruned50 minus fp32_ts->pruned30): mean=0.019035  95% CI [-0.013039, 0.051110]  (CI includes 0: no significant difference)
+
+Plain statement on data sufficiency:
+  resnet18 and efficientnet_b0 keep 3 functional points -- enough for one collinearity/
+  curvature check each (3 points are either collinear or not), but not enough for a
+  well-powered curve-fit comparison.
+  mobilenet_v3_small keeps only 2 functional points (fp32_ts, pruned30) -- a line is fit
+  exactly and there is no information left over to say anything about curvature at all.
