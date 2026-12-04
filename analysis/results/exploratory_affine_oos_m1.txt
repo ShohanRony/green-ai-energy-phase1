@@ -1,0 +1,26 @@
+EXPLORATORY (not registered): out-of-sample check for the affine fixed-cost model
+Platform: m1
+Note: 3-point fits (2 parameters, a and b) leave 1 residual degree of freedom per fit;
+this is an exact-fit regime for anything beyond a straight line, not a free check of fit quality.
+
+=== Leave out pruned70 (fit fp32_ts+pruned30+pruned50, predict pruned70) ===
+  resnet18: mean prediction error = +24.17%  (95% CI +22.45% to +25.89%)
+  mobilenet_v3_small: mean prediction error = +28.91%  (95% CI +27.58% to +30.24%)
+  efficientnet_b0: mean prediction error = +31.86%  (95% CI +30.48% to +33.23%)
+  platform (pooled across architectures, n=18): mean = +28.31%  (95% CI +26.18% to +30.44%)
+
+=== Leave out pruned50 (fit fp32_ts+pruned30+pruned70, predict pruned50) ===
+  resnet18: mean prediction error = +0.82%  (95% CI +0.22% to +1.42%)
+  mobilenet_v3_small: mean prediction error = -6.06%  (95% CI -6.67% to -5.45%)
+  efficientnet_b0: mean prediction error = -6.67%  (95% CI -7.28% to -6.05%)
+  platform (pooled across architectures, n=18): mean = -3.97%  (95% CI -6.11% to -1.83%)
+
+=== d_marg recomputed using 'a' from the fp32_ts+pruned30+pruned70 3-point fit ===
+Flagged cells (E - a <= 0): none
+
+d_marg (3-point-fit a), platform (session means, n=6): mean=-0.044199  95% CI [-0.046675, -0.041724]  exp=0.956763
+d_marg (3-point-fit a), resnet18 (session means, n=6): mean=-0.129245  95% CI [-0.133284, -0.125206]  exp=0.878759
+d_marg (3-point-fit a), mobilenet_v3_small (session means, n=6): mean=0.006485  95% CI [-0.000398, 0.013368]  exp=1.006506
+d_marg (3-point-fit a), efficientnet_b0 (session means, n=6): mean=-0.009838  95% CI [-0.016724, -0.002952]  exp=0.990210
+
+Compare the above against the 4-point-fit d_marg in analysis/results/exploratory_affine_fixed_cost_m1.txt

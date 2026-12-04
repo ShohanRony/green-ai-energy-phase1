@@ -1,0 +1,21 @@
+EXPLORATORY (not registered): curvature check (affine vs power-law vs quadratic)
+Platform: x86
+Degrees-of-freedom limit: 4 points per session/architecture fit. Affine and power-law
+(2 parameters each) leave 2 residual df; quadratic (3 parameters) leaves only 1. AIC
+values below are computed from 4-point fits and should be read as suggestive, not as a
+well-powered model comparison.
+
+=== Quadratic curvature term q (mJ per MMAC^2), mean over 6 sessions, 95% CI (t, df=5) ===
+  resnet18: q = -0.00037430  (95% CI -0.00038535 to -0.00036325)
+  mobilenet_v3_small: q = -0.22285925  (95% CI -0.29430872 to -0.15140978)
+  efficientnet_b0: q = -0.01364085  (95% CI -0.01712496 to -0.01015675)
+
+=== Mean AIC per model form (lower is better), averaged over 6 sessions ===
+  resnet18: affine=24.888  power=22.330  quadratic=18.776  -> best: quadratic
+  mobilenet_v3_small: affine=1.800  power=-3.370  quadratic=-13.174  -> best: quadratic
+  efficientnet_b0: affine=8.723  power=11.773  quadratic=3.387  -> best: quadratic
+
+Plain statement: with 4 points per fit (2 residual df for affine/power, 1 for quadratic),
+this cannot be a well-powered curve-vs-line test from any single session. The cross-session
+q estimates and the mean AICs above are reported as-is; read the summary line printed by
+the calling report for the overall verdict on this platform.
