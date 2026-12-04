@@ -31,6 +31,8 @@ not fabricated, not re-derived -- so that D3r1's
 have the full n=6 across sessions instead of n=5. The script itself was
 not changed.
 
+The manually restored row in (2) is now reproduced by the fixed extraction script (9052672435d367ff210d15eb69f7cf0d755e9e5).
+
 (3) `mobilenet_v3_small_int8` is structurally absent from the M1 Table-4
 output. This is the pre-registered exclusion (`mobilenet_v3_small` INT8 is
 structurally missing under qnnpack on M1 -- see A13 and
