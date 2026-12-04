@@ -70,6 +70,7 @@ def read_condition_energy(summary_csv_path: Path, energy_col: str, condition_des
 def extract_all_condition_energies(
     session_dirs: list[Path],
     energy_col: str = DEFAULT_ENERGY_COL,
+    use_conditions_list: bool = False,
 ) -> list[dict[str, Any]]:
     out_rows: list[dict[str, Any]] = []
 
@@ -79,16 +80,26 @@ def extract_all_condition_energies(
 
         sess_id = extract_session_id(s_dir)
 
-        # Look for subdirectories containing summary.csv
-        # If session_log.json has an order list, use that to preserve order; else sort subdirs
+        # Look for subdirectories containing summary.csv.
+        # --use-conditions-list reads the "conditions" list (the actually-completed
+        # conditions, e.g. "<name>_rerun" for a voided-then-rerun condition) instead of
+        # "order" (the originally-shuffled list, which still shows the crashed
+        # original name for a rerun condition and so silently drops it). Output labels
+        # are mapped back from "<name>_rerun" to "<name>".
         cond_names = []
+        label_overrides: dict[str, str] = {}
         slog = s_dir / "session_log.json"
         if slog.is_file():
             try:
                 with open(slog, "r", encoding="utf-8") as f:
                     d = json.load(f)
-                    if "order" in d and isinstance(d["order"], list):
-                        cond_names = d["order"]
+                    key = "conditions" if use_conditions_list else "order"
+                    if key in d and isinstance(d[key], list):
+                        cond_names = d[key]
+                        if use_conditions_list:
+                            for name in cond_names:
+                                if name.endswith("_rerun"):
+                                    label_overrides[name] = name[: -len("_rerun")]
             except Exception:
                 pass
 
@@ -109,7 +120,7 @@ def extract_all_condition_energies(
             out_rows.append(
                 {
                     "session": sess_id,
-                    "condition": c_name,
+                    "condition": label_overrides.get(c_name, c_name),
                     energy_col: energy_val,
                 }
             )
@@ -146,6 +157,16 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_ENERGY_COL,
         help=f"Energy column name (default: {DEFAULT_ENERGY_COL}).",
     )
+    parser.add_argument(
+        "--platform",
+        choices=["x86", "m1"],
+        default="x86",
+        help=(
+            "x86 (default) uses session_log.json's 'order' list, unchanged behaviour. "
+            "m1 uses the 'conditions' list instead, so a voided-then-rerun condition is "
+            "picked up under its '<name>_rerun' folder and labeled back to '<name>'."
+        ),
+    )
     return parser.parse_args(args)
 
 
@@ -174,7 +195,11 @@ def main(args: list[str] | None = None) -> int:
             return 1
 
     try:
-        rows = extract_all_condition_energies(session_dirs, energy_col=ns.energy_col)
+        rows = extract_all_condition_energies(
+            session_dirs,
+            energy_col=ns.energy_col,
+            use_conditions_list=(ns.platform == "m1"),
+        )
     except Exception as e:
         sys.stderr.write(f"Error: {e}\n")
         return 1

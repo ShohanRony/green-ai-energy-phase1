@@ -77,6 +77,38 @@ class TestExtractConditionEnergy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract_all_condition_energies([s1])
 
+    def test_use_conditions_list_maps_rerun_name(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            s1 = base / "session_01"
+            s1.mkdir()
+            with open(s1 / "session_log.json", "w") as f:
+                json.dump(
+                    {
+                        "session": 1,
+                        "order": ["condA", "condB"],
+                        "conditions": ["condA", "condB_rerun"],
+                    },
+                    f,
+                )
+
+            create_summary_csv(s1 / "condA", 12.5)
+            # condB crashed before writing summary.csv; only the rerun has data.
+            (s1 / "condB").mkdir()
+            create_summary_csv(s1 / "condB_rerun", 25.0)
+
+            # Default (x86) behaviour: still follows "order", so condB (no summary.csv) is dropped.
+            rows_default = extract_all_condition_energies([s1])
+            self.assertEqual([r["condition"] for r in rows_default], ["condA"])
+
+            # --platform m1 (use_conditions_list): follows "conditions", picks up condB_rerun,
+            # and labels it back to "condB".
+            rows_m1 = extract_all_condition_energies([s1], use_conditions_list=True)
+            self.assertEqual(len(rows_m1), 2)
+            self.assertEqual(rows_m1[0]["condition"], "condA")
+            self.assertEqual(rows_m1[1]["condition"], "condB")
+            self.assertEqual(rows_m1[1]["gross_j_per_image_mean"], 25.0)
+
     def test_cli_output(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
