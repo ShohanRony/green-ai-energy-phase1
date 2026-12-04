@@ -21,14 +21,8 @@ throughout as "a borrowed MacBook Air M1" — no location or address is given an
 
 Source: `results/m1/session_{1..6}/{session_log.json,void_log.json,*/summary.csv}` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65
 
-**AUTHOR/REVIEW NOTE on "battery state":** the pre-launch gate checks (`logs/session_N_gate.txt`)
-record `pmset -g batt` output (e.g. "Now drawing from 'AC Power' ... 100%; charged") for every
-session, confirmed AC-powered and charged/charging in all 6 cases at the time this file was
-written, but these gate-check text files were never committed to the repo — they live only on the
-researcher's laptop. Per the "copy outputs VERBATIM from repo files" rule, no `Source:` line can be
-given for a non-repo file, so the column above says "not available" rather than citing an
-unsourceable fact. If this is wanted in the manuscript, the gate files should be committed to the
-repo first.
+**AUTHOR/REVIEW NOTE on "battery state":** battery and charging state are not recorded in any
+committed repo file, so they are reported as not available. No claim about battery state is made.
 
 ## 13.2 Session 1
 
@@ -379,5 +373,9 @@ Source: computed from `results/m1/session_{1..6}/*/summary.csv` @ 2044c1cecf3db0
 Session 1's mean `idle_power_w_mean` across its 23 conditions is 0.136669 W, roughly 2.3-2.8x
 higher than every other session (0.048-0.059 W, see 13.1). This is reported as an observed fact
 only. No cause is identified or claimed here.
+
+Also reported as data only: in session 6, `efficientnet_b0_pruned30` has idle_power_w_mean =
+0.4336073156119439 W and above_idle_fraction_mean = 0.9169280371400265 (other conditions are about
+0.02-0.11 W and 0.98-0.99). The condition was not voided and not thermal-flagged; no cause is claimed.
 
 Source: `results/m1/session_{1..6}/*/summary.csv` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65

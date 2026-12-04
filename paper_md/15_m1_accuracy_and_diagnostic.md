@@ -136,10 +136,10 @@ efficientnet_b0: INT8/FP32 = 0.8711/0.8887 = 98.020% of FP32
 
 Source: computed from `results_m1_accuracy/summary.csv` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65
 
-resnet18 INT8 exceeds its own FP32 accuracy on M1 (100.118%); efficientnet_b0 INT8 is 98.020% of
-its own FP32 (passes the registered 99% deployability rule only if a small margin below 99% is
-tolerated — reported as computed, not rounded to pass). mobilenet_v3_small INT8 cannot be judged
-on M1 at all (structural failure, 15.2 above).
+resnet18 INT8 is 100.118% of its own FP32 accuracy on M1 and meets the registered 99% rule.
+efficientnet_b0 INT8 is 98.020% of its own FP32 and FAILS the registered 99% rule (as on x86,
+98.10%). mobilenet_v3_small INT8 cannot be judged on M1 (structural failure, 15.2 above). On M1,
+as on x86, only resnet18 INT8 meets the rule.
 
 ---
 

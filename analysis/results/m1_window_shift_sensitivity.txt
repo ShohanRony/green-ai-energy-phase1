@@ -1,0 +1,9 @@
+Exploratory? No: A13 pre-registered +/-25 ms window-boundary shift sensitivity.
+Method: all measurement-window boundaries shifted by delta; energy re-integrated with
+scripts/m1/m1_pipeline.process_condition_energy (time_shift_s = -delta), primary d-bar
+by session-mean t (df=5), 95% CI t(0.975,5)=2.5706.
+Reproduction check at delta=0: max relative difference vs committed summary.json = 0.000e+00
+ delta_ms      mean_d         se    ci_lower    ci_upper     exp_d    exp_lo    exp_hi
+      -25  0.60222921 0.00073632  0.60033643  0.60412198  1.826185  1.822732  1.829645
+        0  0.60227976 0.00074832  0.60035614  0.60420337  1.826278  1.822768  1.829794
+       25  0.60228433 0.00075096  0.60035392  0.60421475  1.826286  1.822764  1.829815

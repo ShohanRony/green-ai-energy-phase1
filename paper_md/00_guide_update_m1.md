@@ -55,10 +55,11 @@ Per `bohrium_paper_guide.md` Part E's section ordering:
   guide's Part E), covering hardware/software (file 11, 11.2), the powermetrics instrument and
   timing model (11.3), windows/thermal/void rules and the 23-condition design (11.4), and the code
   version history (11.5, tags v1/v2/v3 and what each fixed).
-- **Section 4.7** — this is the exact placeholder slot (`bohrium_paper_guide.md` Part E, Results,
-  item 4.7: `[M1 RESULTS PENDING]`). Replace it with the M1 results: primary test, mixed-model
+- **Section 4.8** — in the current manuscript the M1 placeholder is Section 4.8 ("Replication on
+  Apple silicon and the wall-meter check": `[M1 RESULTS PENDING]`); the original guide called it 4.7. Replace it with the M1 results: primary test, mixed-model
   cross-check, per-architecture slopes and common-slope test, D2r1, D3r1, INT8 ratios,
-  deployability (files 14, 15, 16).
+  deployability (only resnet18 INT8 meets the rule on M1), the A13 window-shift sensitivity (14.7)
+  and the exploratory chance-excluded d (14.8, exploratory, as on x86) (files 14, 15, 16).
 - **Discussion** — add platform/backend dependence as a discussed mechanism, using the
   AUTHOR/REVIEW NOTE in file 16 section 16.2 verbatim as the author's own stated interpretation
   (quote it, do not paraphrase it into something stronger than "plausible, not tested").
@@ -127,6 +128,17 @@ same weights as fp32_ts" needs to be rewritten to describe it as a seeded-random
 timing-only condition, as above.
 
 ---
+
+## 3b. Corrections made after first review (2026-12-03)
+
+- File 16 M1 INT8 rows previously showed J/image values by mistake; they now show the registered
+  Table-4 ratios (resnet18 1.376325; efficientnet_b0 0.024398). Use only these.
+- efficientnet_b0 INT8 FAILS the 99% rule on M1 (98.020%); there is no tolerance in the rule.
+- The voided v2 attempt ran on synthetic fallback input (12.6). It is void and unused.
+- New: 14.7 A13 pre-registered +/-25 ms sensitivity (computed 2026-12-03); 14.8 exploratory
+  chance-excluded d for M1.
+- The x86 file `d_excluding_chance_cells.txt` cited in the manuscript is not in the repo; flag it
+  for the author, do not invent its contents.
 
 ## 4. Rules reminder (same as `bohrium_paper_guide.md` Part A)
 

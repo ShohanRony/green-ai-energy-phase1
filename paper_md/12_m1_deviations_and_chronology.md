@@ -99,6 +99,10 @@ The v2 session-1 output (16 conditions attempted, 3 of them voided on
 ModuleNotFoundError) is void and is kept, not used as data.
 ```
 
+**AUTHOR/REVIEW NOTE:** the wording of note (c) above ("did not use ... no diagnostic check had
+confirmed this either way") is superseded by the plain statement in 12.6: the voided v2 attempt's
+completed conditions ran on the synthetic fallback input. The note text is kept verbatim as recorded.
+
 Source: `docs/deviations/D-M1-v3-eager-weights-input-2026-11-20.md` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65
 
 ## 12.3 Deviation note 3, full verbatim
@@ -271,15 +275,12 @@ Two M1 session-1 launch attempts preceded the real session 1 and never produced 
    `ModuleNotFoundError: train_baseline` (12.2(a) above). 13 conditions completed with full
    artifacts before the session aborted.
 
-**Stated plainly, as instructed:** the 13 conditions that completed in the `v2` attempt did **not**
-run on synthetic input — `input_source`/fallback behaviour in that code version is addressed
-separately in 12.2(c): the *input*-source bug (silent synthetic-tensor fallback when CIFAR-10 isn't
-found at the path the pre-`v3` code checked) was a **separate, latent** defect from the
-`ModuleNotFoundError` that actually voided the session. Whether the `v2` attempt's 13 completed
-conditions hit that synthetic-input fallback was never directly checked at the time ((c) above says
-"by the time v2 ran, no diagnostic check had confirmed this either way"). What **is** certain,
-regardless: **the entire `v2` attempt is void and was never used as data** — it is kept in the repo
-archive for transparency only, not analysed, not included in any table in this file set.
+**Stated plainly:** the read-only diagnosis of 2026-11-20 found that neither data path checked by
+the pre-v3 code (`<repo>/data`, `/tmp/cifar10`) existed on the Mac, so the 13 conditions that
+completed in the voided `v2` attempt ran on the synthetic fallback input (a seeded random tensor),
+not real CIFAR-10. The pre-v3 code did not record `input_source`, so this follows from the path
+diagnosis, not from a per-condition log field. The attempt is void and was never used as data; it
+is kept in the repo archive for transparency only and is not included in any table in this file set.
 
 Both attempts, plus their logs, are archived read-only from the Mac into
 `archive/m1_void_attempts_2026-11.tar.gz` (1,228,800 bytes compressed; 17,682,836 bytes

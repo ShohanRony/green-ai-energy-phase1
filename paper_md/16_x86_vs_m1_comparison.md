@@ -31,19 +31,28 @@ address is given anywhere in this file.
 | D2r1, mobilenet_v3_small: bounded? | FALSE (mean log ratio -0.37954261, sd 0.02466572) | TRUE (mean log ratio -0.01428121, sd 0.00664654) |
 | D2r1, efficientnet_b0: bounded? | FALSE (mean log ratio -0.31013788, sd 0.02952280) | TRUE (mean log ratio -0.00454058, sd 0.00615092) |
 | D3r1 overall verdict | YES (all 6 pairs bounded) | YES (all 6 pairs bounded) |
-| INT8 energy ratio (geom. mean vs same-arch FP32-TS): resnet18_int8 | 0.422414 | 0.048521 (computed; see 14.3/14.4) |
+| INT8 energy ratio (geom. mean vs same-arch FP32-TS): resnet18_int8 | 0.422414 | 1.376325 |
 | INT8 energy ratio: mobilenet_v3_small_int8 | 0.460850 | not available (structurally excluded on M1, see 15.2) |
-| INT8 energy ratio: efficientnet_b0_int8 | 0.636744 | 0.014265 (session 1 value; 0.0244 commonly cited mean-of-6, see deviation note 4) |
-| Deployability (INT8 % of same-arch FP32 accuracy): resnet18 | 100.03% | 100.118% |
-| Deployability: mobilenet_v3_small | 97.05% | not computable (INT8 load FAILED on M1) |
-| Deployability: efficientnet_b0 | 98.10% | 98.020% |
+| INT8 energy ratio: efficientnet_b0_int8 | 0.636744 | 0.024398 |
+| Deployability (INT8 % of same-arch FP32 accuracy, 99% rule): resnet18 | 100.03% — meets rule | 100.118% — meets rule |
+| Deployability: mobilenet_v3_small | 97.05% — fails rule | not computable (INT8 load FAILED on M1) |
+| Deployability: efficientnet_b0 | 98.10% — fails rule | 98.020% — fails rule (no tolerance in the rule) |
+
+On both platforms, only `resnet18` INT8 meets the registered 99% deployability rule.
 
 Source, x86 rows: `analysis/results/h2_primary_output.txt`, `analysis/results/sensitivity_part1_output.txt`,
 `analysis/results/accuracy_table_output.txt` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65
 
-Source, M1 rows: `analysis/results/h2_primary_m1_output.txt`, `analysis/results/sensitivity_part1_m1_output.txt`,
-`results_m1_accuracy/summary.csv` @ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65 (see files 14 and 15 of
-this set for full verbatim output)
+Source, M1 rows: `analysis/results/h2_primary_m1_output.txt`, `analysis/results/sensitivity_part1_m1_output.txt`
+(section 3f, Table-4 geometric-mean ratios, for the INT8 energy-ratio row), `results_m1_accuracy/summary.csv`
+@ 2044c1cecf3db09cbb8b2533fb24889f87d7fb65 (see files 14 and 15 of this set for full verbatim output)
+
+**AUTHOR/REVIEW NOTE on a correction made 2026-12-03:** the INT8 energy-ratio row for M1 previously
+(incorrectly) showed raw `gross_j_per_image_mean` values (0.048521, 0.014265) instead of the
+registered Table-4 geometric-mean ratios shown above. `resnet18_int8`'s M1 ratio (1.376325) means
+INT8 used **more** energy than FP32-TS on M1 — the opposite direction from x86 (0.422414, less than
+half) — consistent with the backend-availability interpretation in 16.2 (M1 FP32 falls back to an
+unoptimized convolution path while INT8 uses qnnpack; x86 FP32 uses oneDNN for most convolutions).
 
 ---
 

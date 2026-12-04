@@ -1,0 +1,11 @@
+EXPLORATORY (not registered): M1 counterpart of x86 d_excluding_chance_cells.txt
+Excluded cells (at/near 10-class chance accuracy, same four as x86): resnet18_pruned70, mobilenet_v3_small_pruned50, mobilenet_v3_small_pruned70, efficientnet_b0_pruned70
+Method: per session, mean d over the remaining 5 cells; one-sample t over 6 session means, df=5.
+session_means: 0.40245028, 0.40281633, 0.39949300, 0.40202208, 0.39814299, 0.40047248
+mean_d: 0.40089953
+se: 0.00075495
+ci_lower (95%): 0.39895887
+ci_upper (95%): 0.40284018
+exp_mean_d: 1.493167
+exp_ci_lower: 1.490272
+exp_ci_upper: 1.496068
