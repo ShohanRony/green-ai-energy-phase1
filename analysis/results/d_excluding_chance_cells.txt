@@ -1,0 +1,4 @@
+Cells kept (top-1 > 10.5%): [('resnet18', 'pruned30'), ('resnet18', 'pruned50'), ('mobilenet_v3_small', 'pruned30'), ('efficientnet_b0', 'pruned30'), ('efficientnet_b0', 'pruned50')]
+Excluded: [('resnet18', 'pruned70'), ('mobilenet_v3_small', 'pruned50'), ('mobilenet_v3_small', 'pruned70'), ('efficientnet_b0', 'pruned70')]
+Session-mean d over kept cells: 0.4933 (95% CI 0.4862 to 0.5004); exp = 1.638 (1.626 to 1.649)
+Descriptive only; not a registered analysis.

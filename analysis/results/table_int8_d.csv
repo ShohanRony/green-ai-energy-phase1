@@ -1,0 +1,4 @@
+Architecture,"d (INT8, MAC ratio = 1)",95% CI,exp(d) = energy ratio
+ResNet-18,-0.862,-0.871–-0.852,0.422
+MobileNetV3-Small,-0.775,-0.794–-0.756,0.461
+EfficientNet-B0,-0.451,-0.472–-0.431,0.637
