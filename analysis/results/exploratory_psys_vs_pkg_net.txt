@@ -1,0 +1,31 @@
+EXPLORATORY (not registered): psys-net vs package-net, same states and baselines
+Both log_r values are per-session means (log ratio computed per session, then averaged
+over 6 sessions) -- same convention as every other point in run_sensitivity_part2.R.
+
+state                          base         pkg_net log_r   psys_net log_r  sign match
+resnet18_pruned30              fp32_ts            -0.411275       -0.428319 yes       
+resnet18_pruned30              fp32_eager         -0.461756       -0.475265 yes       
+resnet18_pruned50              fp32_ts            -1.066517       -1.091614 yes       
+resnet18_pruned50              fp32_eager         -1.116998       -1.138561 yes       
+resnet18_pruned70              fp32_ts            -1.793075       -1.811858 yes       
+resnet18_pruned70              fp32_eager         -1.843556       -1.858805 yes       
+resnet18_int8                  fp32_ts            -0.862705       -0.876107 yes       
+resnet18_int8                  fp32_eager         -0.913186       -0.923053 yes       
+mobilenet_v3_small_pruned30    fp32_ts            -0.097579       -0.093676 yes       
+mobilenet_v3_small_pruned30    fp32_eager         -0.473341       -0.470620 yes       
+mobilenet_v3_small_pruned50    fp32_ts            -0.195277       -0.190078 yes       
+mobilenet_v3_small_pruned50    fp32_eager         -0.571039       -0.567022 yes       
+mobilenet_v3_small_pruned70    fp32_ts            -0.291299       -0.288570 yes       
+mobilenet_v3_small_pruned70    fp32_eager         -0.667060       -0.665514 yes       
+mobilenet_v3_small_int8        fp32_ts            -0.770850       -0.765497 yes       
+mobilenet_v3_small_int8        fp32_eager         -1.146611       -1.142441 yes       
+efficientnet_b0_pruned30       fp32_ts            -0.212642       -0.224190 yes       
+efficientnet_b0_pruned30       fp32_eager         -0.522522       -0.531935 yes       
+efficientnet_b0_pruned50       fp32_ts            -0.414658       -0.423491 yes       
+efficientnet_b0_pruned50       fp32_eager         -0.724539       -0.731236 yes       
+efficientnet_b0_pruned70       fp32_ts            -0.562834       -0.574397 yes       
+efficientnet_b0_pruned70       fp32_eager         -0.872714       -0.882142 yes       
+efficientnet_b0_int8           fp32_ts            -0.443362       -0.456741 yes       
+efficientnet_b0_int8           fp32_eager         -0.753242       -0.764486 yes       
+
+No state/baseline combination has a sign difference between package-net and psys-net.

@@ -1,0 +1,7 @@
+EXPLORATORY (not registered): d restricted to the 2 usable cells (resnet18_pruned30, efficientnet_b0_pruned30)
+Platform: x86
+
+efficientnet_b0_pruned30: d=0.451624  95% CI [0.437996, 0.465252]  exp(d)=1.570862  95% CI [1.549599, 1.592415]
+resnet18_pruned30: d=0.322026  95% CI [0.313426, 0.330627]  exp(d)=1.379921  95% CI [1.368105, 1.391840]
+
+Both cells, session mean over the 2 (n=6 sessions): d=0.386825  95% CI [0.381182, 0.392469]  exp(d)=1.472299  95% CI [1.464014, 1.480632]

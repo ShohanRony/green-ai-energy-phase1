@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY (not registered): out-of-sample and curvature checks, functional cells only.
+"""EXPLORATORY (not registered): out-of-sample and curvature checks, above-chance cells only.
 
 Repeats the checks in exploratory_affine_oos.py / exploratory_affine_curvature.py after
 dropping the four chance-level cells (same four as analysis/results/d_excluding_chance_cells*.txt:
@@ -101,7 +101,8 @@ for sid, sdir in sess_dirs:
         for state in ("fp32_ts", "pruned30", "pruned50", "pruned70"):
             energies[(sid, model, state)] = energy_j(sdir, f"{model}_{state}") * 1000.0  # mJ
 
-print("EXPLORATORY (not registered): out-of-sample / curvature checks, functional cells only")
+print("EXPLORATORY (not registered): out-of-sample / curvature checks, above-chance cells only")
+print("above-chance cells (excludes the 4 chance-level cells; includes 3 cells at 13-18% accuracy)")
 print(f"Platform: {PLATFORM}")
 print(f"Dropped chance-level cells: {sorted(CHANCE_CELLS)}")
 print()
@@ -109,7 +110,7 @@ print()
 for model in MODELS:
     functional_states = [s for s in ("pruned30", "pruned50", "pruned70") if (model, s) not in CHANCE_CELLS]
     points = ["fp32_ts"] + functional_states
-    print(f"=== {model}: functional points = {points} ({len(points)} points) ===")
+    print(f"=== {model}: above-chance points = {points} ({len(points)} points) ===")
 
     if len(points) < 3:
         # exactly 2 points: a single secant slope, no curvature information at all
@@ -180,8 +181,8 @@ for model in MODELS:
     print()
 
 print("Plain statement on data sufficiency:")
-print("  resnet18 and efficientnet_b0 keep 3 functional points -- enough for one collinearity/")
+print("  resnet18 and efficientnet_b0 keep 3 above-chance points -- enough for one collinearity/")
 print("  curvature check each (3 points are either collinear or not), but not enough for a")
 print("  well-powered curve-fit comparison.")
-print("  mobilenet_v3_small keeps only 2 functional points (fp32_ts, pruned30) -- a line is fit")
+print("  mobilenet_v3_small keeps only 2 above-chance points (fp32_ts, pruned30) -- a line is fit")
 print("  exactly and there is no information left over to say anything about curvature at all.")

@@ -1,8 +1,9 @@
-EXPLORATORY (not registered): out-of-sample / curvature checks, functional cells only
+EXPLORATORY (not registered): out-of-sample / curvature checks, above-chance cells only
+above-chance cells (excludes the 4 chance-level cells; includes 3 cells at 13-18% accuracy)
 Platform: m1
 Dropped chance-level cells: [('efficientnet_b0', 'pruned70'), ('mobilenet_v3_small', 'pruned50'), ('mobilenet_v3_small', 'pruned70'), ('resnet18', 'pruned70')]
 
-=== resnet18: functional points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
+=== resnet18: above-chance points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
   Out-of-sample (2-point line through the other two, predict the held-out point):
     hold out pruned50   fit on ('fp32_ts', 'pruned30'): mean error = +22.52%  (95% CI +22.14% to +22.90%)
     hold out pruned30   fit on ('fp32_ts', 'pruned50'): mean error = -9.92%  (95% CI -10.07% to -9.77%)
@@ -16,12 +17,12 @@ Dropped chance-level cells: [('efficientnet_b0', 'pruned70'), ('mobilenet_v3_sma
     pruned30->pruned50: mean=0.687611  95% CI [0.681375, 0.693847]
     difference (pruned30->pruned50 minus fp32_ts->pruned30): mean=0.143245  95% CI [0.138425, 0.148064]  (CI excludes 0: segments differ)
 
-=== mobilenet_v3_small: functional points = ['fp32_ts', 'pruned30'] (2 points) ===
+=== mobilenet_v3_small: above-chance points = ['fp32_ts', 'pruned30'] (2 points) ===
   Only 2 points -> a line is fit exactly (0 residual df). No out-of-sample check and
   no curvature statement is possible with 2 points: any 2 points lie on some line.
   Single log-log secant slope (fp32_ts->pruned30): mean=0.551664  95% CI [0.537762, 0.565566]
 
-=== efficientnet_b0: functional points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
+=== efficientnet_b0: above-chance points = ['fp32_ts', 'pruned30', 'pruned50'] (3 points) ===
   Out-of-sample (2-point line through the other two, predict the held-out point):
     hold out pruned50   fit on ('fp32_ts', 'pruned30'): mean error = +11.80%  (95% CI +10.52% to +13.08%)
     hold out pruned30   fit on ('fp32_ts', 'pruned50'): mean error = -5.73%  (95% CI -6.31% to -5.14%)
@@ -36,8 +37,8 @@ Dropped chance-level cells: [('efficientnet_b0', 'pruned70'), ('mobilenet_v3_sma
     difference (pruned30->pruned50 minus fp32_ts->pruned30): mean=0.038898  95% CI [0.018839, 0.058957]  (CI excludes 0: segments differ)
 
 Plain statement on data sufficiency:
-  resnet18 and efficientnet_b0 keep 3 functional points -- enough for one collinearity/
+  resnet18 and efficientnet_b0 keep 3 above-chance points -- enough for one collinearity/
   curvature check each (3 points are either collinear or not), but not enough for a
   well-powered curve-fit comparison.
-  mobilenet_v3_small keeps only 2 functional points (fp32_ts, pruned30) -- a line is fit
+  mobilenet_v3_small keeps only 2 above-chance points (fp32_ts, pruned30) -- a line is fit
   exactly and there is no information left over to say anything about curvature at all.
