@@ -1,0 +1,59 @@
+EXPLORATORY (not registered): absolute J/image, time/image, power table (x86-CPU and M1)
+Energy input: same summary.csv files / gross_j_per_image_mean, images_per_s_mean columns
+as the registered primary analysis. power_w = gross_j_per_image_mean * images_per_s_mean
+(same convention as the 'Package power (W)' column in analysis/results/table_energy_time_power.csv).
+
+Reproduction check vs analysis/results/table_energy_time_power.csv (x86, 24 conditions checked):
+  max relative difference, Images/s:        8.099e-04
+  max relative difference, Package power(W): 1.324e-03
+
+platform condition                            n   J/img mean     J/img sd  t/img ms mean  t/img ms sd     W mean       W sd
+x86      efficientnet_b0_fp32_eager           6     109.5449       2.1265         2.8421       0.0542    38.5533     0.9476
+x86      efficientnet_b0_fp32_ts              6      80.3332       1.4777         2.0129       0.0107    39.9096     0.7320
+x86      efficientnet_b0_int8                 6      51.1466       0.5149         1.2773       0.0188    40.0510     0.6836
+x86      efficientnet_b0_pruned30             6      65.1092       0.7040         1.7032       0.0169    38.2287     0.3256
+x86      efficientnet_b0_pruned30_bnrecal     6      64.8611       0.8886         1.6925       0.0165    38.3273     0.7291
+x86      efficientnet_b0_pruned50             6      53.5135       0.9164         1.4367       0.0129    37.2506     0.6794
+x86      efficientnet_b0_pruned50_bnrecal     6      53.2969       0.8298         1.4348       0.0200    37.1574     0.9960
+x86      efficientnet_b0_pruned70             6      46.5848       0.8889         1.3078       0.0145    35.6237     0.7994
+x86      mobilenet_v3_small_fp32_eager        6      50.1891       0.8476         1.3824       0.0212    36.3130     0.8549
+x86      mobilenet_v3_small_fp32_ts           6      34.3358       0.3878         0.9284       0.0116    36.9944     0.8636
+x86      mobilenet_v3_small_int8              6      15.8261       0.3518         0.4099       0.0040    38.6122     0.9202
+x86      mobilenet_v3_small_pruned30          6      31.3030       0.7680         0.8626       0.0077    36.2940     0.9670
+x86      mobilenet_v3_small_pruned30_bnrecal  6      30.8135       0.5173         0.8632       0.0116    35.7061     0.9604
+x86      mobilenet_v3_small_pruned50          6      28.6848       0.4551         0.8239       0.0072    34.8183     0.6813
+x86      mobilenet_v3_small_pruned70          6      26.0881       0.5446         0.7609       0.0029    34.2834     0.6025
+x86      resnet18_fp32_eager                  6     194.1359       1.6284         3.9071       0.0173    49.6881     0.3009
+x86      resnet18_fp32_ts                     6     184.2674       2.0122         3.6469       0.0291    50.5265     0.2177
+x86      resnet18_int8                        6      77.8364       0.7711         1.5475       0.0061    50.2993     0.4158
+x86      resnet18_pruned30                    6     123.0645       0.7277         2.5582       0.0066    48.1056     0.2688
+x86      resnet18_pruned30_bnrecal            6     123.5532       1.0343         2.5621       0.0092    48.2238     0.2842
+x86      resnet18_pruned50                    6      63.7956       0.5041         1.3053       0.0048    48.8731     0.4095
+x86      resnet18_pruned50_bnrecal            6      64.2091       0.6500         1.3059       0.0075    49.1695     0.5510
+x86      resnet18_pruned70                    6      30.8356       0.4017         0.6341       0.0062    48.6305     0.4759
+x86      resnet18_pruned70_bnrecal            6      30.7022       0.2874         0.6272       0.0052    48.9490     0.3706
+m1       efficientnet_b0_fp32_eager           6     579.8245      12.1082       112.9088       1.6015     5.1361     0.1224
+m1       efficientnet_b0_fp32_ts              6     577.1892      11.5413       112.2108       1.4595     5.1445     0.1225
+m1       efficientnet_b0_int8                 6      14.0804       0.0936         2.3545       0.0134     5.9802     0.0341
+m1       efficientnet_b0_pruned30             6     404.2362      10.1575        78.5489       1.0717     5.1469     0.1356
+m1       efficientnet_b0_pruned30_bnrecal     6     403.9303       9.6770        78.5443       1.2099     5.1432     0.1222
+m1       efficientnet_b0_pruned50             6     288.6496       5.6351        56.4073       0.8156     5.1180     0.1164
+m1       efficientnet_b0_pruned50_bnrecal     6     290.1044       7.2127        56.4733       0.8289     5.1377     0.1368
+m1       efficientnet_b0_pruned70             6     175.5706       3.8352        34.4460       0.4348     5.0979     0.1386
+m1       mobilenet_v3_small_fp32_eager        6     163.4837       3.4032        31.9532       0.5341     5.1180     0.1535
+m1       mobilenet_v3_small_fp32_ts           6     161.1786       4.0411        31.3821       0.6175     5.1380     0.1753
+m1       mobilenet_v3_small_pruned30          6     113.8965       2.2601        22.3075       0.3406     5.1076     0.1621
+m1       mobilenet_v3_small_pruned30_bnrecal  6     114.1425       2.6459        22.2831       0.3341     5.1240     0.1687
+m1       mobilenet_v3_small_pruned50          6      82.3064       1.6854        16.1948       0.2876     5.0839     0.1485
+m1       mobilenet_v3_small_pruned70          6      50.4773       1.1702         9.9467       0.1463     5.0762     0.1570
+m1       resnet18_fp32_eager                  6      37.0372       0.2295         6.2360       0.0464     5.9393     0.0110
+m1       resnet18_fp32_ts                     6      35.3680       0.2336         5.7915       0.0555     6.1070     0.0224
+m1       resnet18_int8                        6      48.6775       0.2235         4.0045       0.0394    12.1564     0.0931
+m1       resnet18_pruned30                    6      23.8265       0.2233         3.8448       0.0483     6.1973     0.0269
+m1       resnet18_pruned30_bnrecal            6      23.7749       0.2561         3.8416       0.0482     6.1890     0.0162
+m1       resnet18_pruned50                    6      15.2116       0.2005         2.3850       0.0557     6.3793     0.0673
+m1       resnet18_pruned50_bnrecal            6      15.1502       0.1602         2.3823       0.0464     6.3603     0.0588
+m1       resnet18_pruned70                    6       9.6695       0.0594         1.5333       0.0095     6.3063     0.0210
+m1       resnet18_pruned70_bnrecal            6       9.6568       0.0692         1.5348       0.0086     6.2918     0.0243
+
+(J/img columns above are in mJ/image for readability; CSV output uses raw J/image.)
