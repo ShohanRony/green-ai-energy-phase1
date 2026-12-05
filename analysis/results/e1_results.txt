@@ -1,0 +1,58 @@
+E1 analysis, as pre-specified in docs/exploratory_E1_plan.md (tag e1-plan-frozen-20261205, commit 20a879c37bdc616a69bbdd2900461d66452e5996)
+Data: results_e1/session_01..03 (commits cfbfeb8, f763647, 87c2582). Energy column: gross_j_per_image_mean (same as Stage 5).
+
+=== 1. Alignment ===
+d(aligned), d(near-twin), d(pruned30) vs resnet18_fp32_ts at 32 px, plan's MAC counts.
+  session 1: d(aligned)=0.290804  d(near-twin)=0.345542  d(pruned30, secondary)=0.334588
+  session 2: d(aligned)=0.283067  d(near-twin)=0.351742  d(pruned30, secondary)=0.338824
+  session 3: d(aligned)=0.308580  d(near-twin)=0.360609  d(pruned30, secondary)=0.344195
+  mean d(aligned)    = 0.294150  95% CI [0.261654, 0.326647]
+  mean d(near-twin)  = 0.352631  95% CI [0.333820, 0.371442]
+  mean d(pruned30, secondary) = 0.339202  95% CI [0.327242, 0.351162]
+  paired difference (aligned - near-twin) = -0.058481  95% CI [-0.080668, -0.036293]
+  VERDICT: SUPPORT
+
+=== 2. Resolution ===
+d(pruned30) vs fp32_ts at the same resolution/threads, per architecture, using section 6 MAC ratios.
+  resnet18:
+    d(32px) per session = ['0.334587', '0.338823', '0.344194']  mean=0.339201  95% CI [0.327241, 0.351161] (from E1 data, 32 px)
+    d(64px) per session = ['0.239068', '0.212536', '0.235083']  mean=0.228896  95% CI [0.193354, 0.264438]
+    d(128px) per session = ['0.238308', '0.235986', '0.235129']  mean=0.236474  95% CI [0.232388, 0.240560] (descriptive)
+    d(224px) per session = ['0.210179', '0.208154', '0.223345']  mean=0.213893  95% CI [0.193403, 0.234382]
+  efficientnet_b0:
+    d(32px) per session = ['0.431233', '0.427540', '0.477729']  mean=0.445501  95% CI [0.376015, 0.514987] (from E1 data, 32 px)
+    d(64px) per session = ['0.430879', '0.443519', '0.421190']  mean=0.431863  95% CI [0.404049, 0.459677]
+    d(128px) per session = ['0.312656', '0.403260', '0.403266']  mean=0.373061  95% CI [0.243111, 0.503011] (descriptive)
+    d(224px) per session = ['0.304323', '0.284782', '0.360771']  mean=0.316626  95% CI [0.218602, 0.414650]
+  Main comparison: paired difference d(224) - d(64) by session, per architecture:
+    resnet18: diffs=['-0.028889', '-0.004381', '-0.011739']  mean=-0.015003  95% CI [-0.046244, 0.016237]
+    efficientnet_b0: diffs=['-0.126556', '-0.158737', '-0.060419']  mean=-0.115237  95% CI [-0.239758, 0.009284]
+  VERDICT: INCONCLUSIVE
+
+=== 3. Fine-tuned weights (_ft) ===
+Per state, ln(E_ft/E_twin) per session; mean with 90% t-CI (df=2) (TOST). Bounds +/-ln(1.02).
+  TOST bound: +/-ln(1.02) = +/-0.019803
+  resnet18: ln(E_ft/E_twin) per session = ['-0.004982', '-0.001936', '0.007508']  mean=0.000197  90% CI [-0.010782, 0.011175]  VERDICT: SUPPORT
+  mobilenet_v3_small: ln(E_ft/E_twin) per session = ['-0.024308', '0.002528', '-0.035999']  mean=-0.019260  90% CI [-0.052560, 0.014041]  VERDICT: INCONCLUSIVE
+  efficientnet_b0: ln(E_ft/E_twin) per session = ['0.017140', '0.011527', '-0.010260']  mean=0.006136  90% CI [-0.018265, 0.030537]  VERDICT: INCONCLUSIVE
+
+=== 4. Threads ===
+Gap difference = d(1 thread) - d(4 threads) for resnet18_pruned30, descriptive only.
+  session 1: d(1 thread)=0.148453  d(4 threads)=0.334587  gap=-0.186134
+  session 2: d(1 thread)=0.130993  d(4 threads)=0.338823  gap=-0.207830
+  session 3: d(1 thread)=0.156357  d(4 threads)=0.344194  gap=-0.187837
+  mean gap difference = -0.193934  95% CI [-0.223904, -0.163964]
+  CI excludes 0.
+  VERDICT: DESCRIPTIVE (no prediction was stated for this arm)
+  raw energy ratio (1 thread / 4 threads), resnet18_fp32_ts:  per session=['1.415814', '1.428975', '1.379000']  mean=1.407930  95% CI [1.343582, 1.472278]
+  raw energy ratio (1 thread / 4 threads), resnet18_pruned30: per session=['1.175356', '1.160821', '1.142846']  mean=1.159674  95% CI [1.119219, 1.200129]
+
+=== POST-HOC (not pre-specified) ===
+CONSISTENCY CHECK (not in the plan, informational): E1's 32 px pruned30 d (3 sessions, 4 threads)
+vs. the registered Stage 5 x86 primary-analysis d for the same cells (6 sessions), from
+analysis/results/h2_input.csv.
+
+architecture           E1 d (32px, n=3)   Stage5 d (n=6)  
+resnet18                         0.339201         0.322026
+mobilenet_v3_small               0.530467         0.536560
+efficientnet_b0                  0.445501         0.451624
