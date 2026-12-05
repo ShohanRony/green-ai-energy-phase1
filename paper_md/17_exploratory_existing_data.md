@@ -107,7 +107,24 @@ not the main convolution path. Two cells exceed a 1% relative difference from th
 MAC reduction table (mobilenet_v3_small pruned30, efficientnet_b0 pruned30), flagged in the
 source file.
 
-Source: `analysis/results/exploratory_channel_structure.txt`
+**Note on mobilenet_v3_small's baseline MAC count.** `analysis/results/exploratory_channel_structure.txt`
+reports 5,992,504 MACs (via `thop.profile`); `results_stage2/stage2_deliverable.md` section 4
+reports "baseline: 5.80M MACs" for the same architecture and input shape (1x3x32x32). The two
+figures come from two different counting implementations: Stage 2's number is produced by
+`tp.utils.count_ops_and_params` (`prune_full_grid.py` line 76), torch_pruning's own op/param
+counter, while the exploratory check in 17.2 uses `thop.profile` instead. Both resnet18 (557.2M
+vs 557,889,024) and efficientnet_b0 (33.28M vs 34,383,104) show the same kind of small gap
+between the two counters, consistent with a counting-convention difference between the two
+libraries rather than an error specific to mobilenet_v3_small; the exact per-layer source of the
+difference (e.g. how each library treats the squeeze-excite block's pooling/sigmoid ops, or
+depthwise convolutions) was not traced further here. **The registered d computation uses the
+registered MAC ratios** (`scripts/extract_h2_input.py`'s `MAC_REDUCTIONS` table, i.e. Stage 2's
+counting), not the `thop`-based absolute MAC counts in 17.2 — this note does not change any
+registered number, it only flags that the two MAC-counting tools used across this repo's
+exploratory and registered work do not agree on absolute MAC counts.
+
+Source: `analysis/results/exploratory_channel_structure.txt`, `results_stage2/stage2_deliverable.md`,
+`prune_full_grid.py`
 
 ---
 
@@ -118,11 +135,11 @@ Primary d recomputed with `net_j_per_image = gross_j_per_image_mean - idle_power
 `above_idle_fraction_mean` column: max relative difference 3.195e-04 on x86, 6.353e-04 on M1).
 
 x86: d_net, all 9 cells (n=6 sessions) mean = 0.814497 (95% CI 0.801603 to 0.827392, exp =
-2.258041); d_net, functional cells only (dropping the 4 chance-level cells) mean = 0.487396 (95%
+2.258041); d_net, above-chance cells (excludes the 4 chance-level cells; includes 3 cells at 13-18% accuracy) mean = 0.487396 (95%
 CI 0.476913 to 0.497879, exp = 1.628071).
 
 M1: d_net, all 9 cells mean = 0.602308 (95% CI 0.599763 to 0.604853, exp = 1.826329); d_net,
-functional cells only mean = 0.400035 (95% CI 0.394230 to 0.405839, exp = 1.491876). No cells
+above-chance cells (excludes the 4 chance-level cells; includes 3 cells at 13-18% accuracy) mean = 0.400035 (95% CI 0.394230 to 0.405839, exp = 1.491876). No cells
 flagged with non-positive net energy on either platform.
 
 Source: `analysis/results/exploratory_net_of_idle_d_x86.txt`,

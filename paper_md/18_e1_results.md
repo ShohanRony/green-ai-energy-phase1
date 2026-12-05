@@ -93,16 +93,24 @@ Source: `analysis/results/e1_results.txt`
 
 ## 18.6 POST-HOC (not pre-specified)
 
-### 18.6.1 The 32px -> 64px drop in d
+### 18.6.1 d across all four measured resolutions
 
 Not part of the plan's pre-specified resolution rule (which compares only d(224) vs d(64), with
 d(32px) and d(128px) each noted separately as descriptive, not combined into a 32-vs-64
-comparison). Looking at all four resolutions together: both architectures' d drops sharply
-between 32 px (measured from this same E1 data, not predicted) and 64 px — resnet18 d(32px) mean
-= 0.339201 (95% CI 0.327241 to 0.351161) down to d(64px) mean = 0.228896; efficientnet_b0
-d(32px) mean = 0.445501 (95% CI 0.376015 to 0.514987) down to d(64px) mean = 0.431863. The
-largest single-step drop in d across the four measured resolutions, for both architectures, is
-the 32px-to-64px step, not the 64px-to-224px range the plan's main comparison covers.
+comparison). All four measured points, both architectures:
+
+- resnet18: d(32px) mean = 0.339201 (95% CI 0.327241 to 0.351161); d(64px) mean = 0.228896 (95%
+  CI 0.193354 to 0.264438); d(128px) mean = 0.236474 (95% CI 0.232388 to 0.240560); d(224px)
+  mean = 0.213893 (95% CI 0.193403 to 0.234382). The largest single-step drop is 32px->64px
+  (0.339 -> 0.229); 64px->128px is a small rise, and 128px->224px is a smaller drop than
+  32px->64px.
+- efficientnet_b0: d(32px) mean = 0.445501 (95% CI 0.376015 to 0.514987); d(64px) mean =
+  0.431863 (95% CI 0.404049 to 0.459677); d(128px) mean = 0.373061 (95% CI 0.243111 to
+  0.503011); d(224px) mean = 0.316626 (95% CI 0.218602 to 0.414650). Here 32px->64px is the
+  *smallest* step (0.446 -> 0.432); the largest single-step drop is 64px->128px (0.432 ->
+  0.373), with 128px->224px (0.373 -> 0.317) a close second.
+
+The two architectures do not agree on which resolution step produces the largest drop in d.
 
 Source: `analysis/results/e1_results.txt`
 

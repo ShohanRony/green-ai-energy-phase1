@@ -53,8 +53,9 @@ Affected tests (all in `tests/test_run_cpu_block_session.py`): `test_missing_the
 `test_runner_ignores_low_frequency_idle_row`. None of these are a defect in the test logic or
 the harness code under test — they are the harness correctly refusing to proceed when its own
 precondition (governor locked to `performance`) is not met on the machine running the tests.
-Re-running the identical suite after the governor is set to `performance` (as it now is, after
-real E1 sessions were measured) passes all 119.
+Re-run on 2026-12-05 05:11 UTC, governor confirmed `performance` on all cores
+(`/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor` reads `performance`): **119 tests run,
+119 passed, 0 failures, 0 errors, 0 skipped.**
 
 ---
 
