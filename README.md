@@ -136,11 +136,10 @@ run, alongside the NVIDIA driver version and CPU governor.
   integration, counter-reset rejection, idle-duration/detection) plus the
   interval-floor, concurrent-GPU-guard, and platform-profile-guard tests added
   2026-10-03, plus the D16/item-3 tests added 2026-10-06 (RAPL domain-split
-  correctness, `find_rapl_domain()`, `--cpu-affinity`'s `p_core_set()`) — 107
-  tests total from `measurement_env/bin/python3 -m unittest discover tests/`: 97
-  passed, 10 failed/errored (3 failures, 7 errors), 0 skipped. Tests needing the
-  performance governor fail when run outside an active measurement session where
-  the governor is set to powersave.
+  correctness, `find_rapl_domain()`, `--cpu-affinity`'s `p_core_set()`) — 119
+  tests total from `measurement_env/bin/python3 -m unittest discover tests/`:
+  all 119 passing on 2026-12-05 with the CPU governor set to performance; 10
+  guard tests fail by design when it is not.
 - `scripts/` — `recompute_cpu_package_energy.py` (D16 offline recompute),
   `eval_artifacts.py` (full-test-set accuracy via `pilot.py`'s own loading
   path), `pruned_controls.py` (pruned-state class histograms + BN-stats-only
