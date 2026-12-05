@@ -1,0 +1,24 @@
+CPU vs CUDA Functional Equivalence Check for _bnrecal Artifacts
+Registered rule (docs/stage5_plan_v1.md lines 148-149): equivalent if McNemar p >= 0.05 AND |accuracy difference| <= 0.05 pp
+
+Model                State                CPU acc%  CUDA acc%  Diff (pp)  b    c    McNemar p   Class Diffs  Equivalent
+-----------------------------------------------------------------------------------------------------------------------
+resnet18             pruned30_bnrecal       86.5600    86.5600 +0.00         0    0 1.0000                 0 yes       
+resnet18             pruned50_bnrecal       71.0100    71.0200 -0.01         0    1 1.0000                 1 yes       
+resnet18             pruned70_bnrecal       17.1300    17.1200 +0.01         2    1 1.0000                 5 yes       
+mobilenet_v3_small   pruned30_bnrecal       18.9400    18.9300 +0.01         1    0 1.0000                 1 yes       
+mobilenet_v3_small   pruned50_bnrecal       10.0000    10.0000 +0.00         0    0 1.0000                 0 yes       
+mobilenet_v3_small   pruned70_bnrecal       10.0000    10.0000 +0.00         0    0 1.0000                 0 yes       
+efficientnet_b0      pruned30_bnrecal       78.0900    78.1100 -0.02         0    2 0.5000                 2 yes       
+efficientnet_b0      pruned50_bnrecal       46.2800    46.2800 +0.00         0    0 1.0000                 4 yes       
+efficientnet_b0      pruned70_bnrecal       10.1000    10.1000 +0.00         0    0 1.0000                 0 yes       
+-----------------------------------------------------------------------------------------------------------------------
+Summary: 9 of 9 equivalent under the registered rule.
+Max |accuracy difference| (pp): 0.0200
+Max class disagreements (b+c... reported as the larger per-cell class_diffs): 5
+
+Citation of code copied from scripts/eval_artifacts.py:
+  - Loading (load_model via torch.jit.load with build_model fallback): lines 49-55
+  - Normalisation constants (MEAN, STD): lines 38-39
+  - CIFAR-10 test transform and dataset loading: lines 69-72
+  - Batch handling, dtype casting, and inference loop (batch_size=200): lines 83-95

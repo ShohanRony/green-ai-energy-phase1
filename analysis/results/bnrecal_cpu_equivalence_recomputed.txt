@@ -1,0 +1,71 @@
+Reproduction of a documented pre-freeze check; CPU predictions computed and committed 2026-12-05, after data collection.
+
+==========================================================================================
+PART A: CPU vs CUDA equivalence check, 9 _bnrecal artifacts (scripts/eval_bnrecal_cpu.py)
+==========================================================================================
+
+CPU vs CUDA Functional Equivalence Check for _bnrecal Artifacts
+Registered rule (docs/stage5_plan_v1.md lines 148-149): equivalent if McNemar p >= 0.05 AND |accuracy difference| <= 0.05 pp
+
+Model                State                CPU acc%  CUDA acc%  Diff (pp)  b    c    McNemar p   Class Diffs  Equivalent
+-----------------------------------------------------------------------------------------------------------------------
+resnet18             pruned30_bnrecal       86.5600    86.5600 +0.00         0    0 1.0000                 0 yes       
+resnet18             pruned50_bnrecal       71.0100    71.0200 -0.01         0    1 1.0000                 1 yes       
+resnet18             pruned70_bnrecal       17.1300    17.1200 +0.01         2    1 1.0000                 5 yes       
+mobilenet_v3_small   pruned30_bnrecal       18.9400    18.9300 +0.01         1    0 1.0000                 1 yes       
+mobilenet_v3_small   pruned50_bnrecal       10.0000    10.0000 +0.00         0    0 1.0000                 0 yes       
+mobilenet_v3_small   pruned70_bnrecal       10.0000    10.0000 +0.00         0    0 1.0000                 0 yes       
+efficientnet_b0      pruned30_bnrecal       78.0900    78.1100 -0.02         0    2 0.5000                 2 yes       
+efficientnet_b0      pruned50_bnrecal       46.2800    46.2800 +0.00         0    0 1.0000                 4 yes       
+efficientnet_b0      pruned70_bnrecal       10.1000    10.1000 +0.00         0    0 1.0000                 0 yes       
+-----------------------------------------------------------------------------------------------------------------------
+Summary: 9 of 9 equivalent under the registered rule.
+Max |accuracy difference| (pp): 0.0200
+Max class disagreements (b+c... reported as the larger per-cell class_diffs): 5
+
+Citation of code copied from scripts/eval_artifacts.py:
+  - Loading (load_model via torch.jit.load with build_model fallback): lines 49-55
+  - Normalisation constants (MEAN, STD): lines 38-39
+  - CIFAR-10 test transform and dataset loading: lines 69-72
+  - Batch handling, dtype casting, and inference loop (batch_size=200): lines 83-95
+
+==========================================================================================
+COMPARISON WITH docs/bnrecal_cpu_equivalence.md's 2026-10-10 correction
+==========================================================================================
+
+Documented claim ("Correction (2026-10-10)"): "Under this new rule, all 9 of the
+`_bnrecal` checkpoints pass" (the maximum net difference is 0.02 percentage points and
+the maximum disagreements are 5, yielding p=1.0 for McNemar, passing both criteria).
+
+Recomputed now: 9 of 9 equivalent under the registered rule.
+Recomputed max |accuracy difference| (pp): 0.0200
+Recomputed max class disagreements: 5
+
+REPRODUCES DOCUMENTED CLAIM: YES
+
+==========================================================================================
+PART B: Table 5 _bnrecal rows, old (GPU preds) vs new (CPU preds)
+==========================================================================================
+
+Table 5 _bnrecal rows, GPU predictions (current/old) vs CPU predictions (new)
+n = 10000 (CIFAR-10 test set)
+
+model                state               old_acc%  new_acc%  old_%ref  new_%ref        old_tier        new_tier n_pred_diff  skipped(D-logged)
+resnet18             pruned30_bnrecal     86.5600   86.5600   92.9853   92.9853  not deployable  not deployable           0                   
+                                          Wilson old [0.8588,0.8721]  Wilson new [0.8588,0.8721]  McNemar old p=1.2910e-101 (b=177,c=830)  McNemar new p=1.2910e-101 (b=177,c=830)
+resnet18             pruned50_bnrecal     71.0200   71.0100   76.2918   76.2810  not deployable  not deployable           1                   
+                                          Wilson old [0.7012,0.7190]  Wilson new [0.7011,0.7189]  McNemar old p=0.0000e+00 (b=207,c=2414)  McNemar new p=0.0000e+00 (b=207,c=2415)
+resnet18             pruned70_bnrecal     17.1200   17.1300   18.3908   18.4015  not deployable  not deployable           5                   
+                                          Wilson old [0.1639,0.1787]  Wilson new [0.1640,0.1788]  McNemar old p=0.0000e+00 (b=115,c=7712)  McNemar new p=0.0000e+00 (b=115,c=7711)
+mobilenet_v3_small   pruned30_bnrecal     18.9300   18.9400   21.8996   21.9112  not deployable  not deployable           1                   
+                                          Wilson old [0.1817,0.1971]  Wilson new [0.1818,0.1972]  McNemar old p=0.0000e+00 (b=328,c=7079)  McNemar new p=0.0000e+00 (b=328,c=7078)
+mobilenet_v3_small   pruned50_bnrecal     10.0000   10.0000   11.5687   11.5687  not deployable  not deployable           0                yes
+                                          Wilson old [0.0943,0.1060]  Wilson new [0.0943,0.1060]  McNemar old p=0.0000e+00 (b=298,c=7942)  McNemar new p=0.0000e+00 (b=298,c=7942)
+mobilenet_v3_small   pruned70_bnrecal     10.0000   10.0000   11.5687   11.5687  not deployable  not deployable           0                yes
+                                          Wilson old [0.0943,0.1060]  Wilson new [0.0943,0.1060]  McNemar old p=0.0000e+00 (b=298,c=7942)  McNemar new p=0.0000e+00 (b=298,c=7942)
+efficientnet_b0      pruned30_bnrecal     78.1100   78.0900   87.8924   87.8699  not deployable  not deployable           2                   
+                                          Wilson old [0.7729,0.7891]  Wilson new [0.7727,0.7889]  McNemar old p=6.2284e-170 (b=277,c=1353)  McNemar new p=1.2728e-170 (b=276,c=1354)
+efficientnet_b0      pruned50_bnrecal     46.2800   46.2800   52.0761   52.0761  not deployable  not deployable           4                   
+                                          Wilson old [0.4530,0.4726]  Wilson new [0.4530,0.4726]  McNemar old p=0.0000e+00 (b=267,c=4526)  McNemar new p=0.0000e+00 (b=267,c=4526)
+efficientnet_b0      pruned70_bnrecal     10.1000   10.1000   11.3649   11.3649  not deployable  not deployable           0                yes
+                                          Wilson old [0.0952,0.1071]  Wilson new [0.0952,0.1071]  McNemar old p=0.0000e+00 (b=146,c=8023)  McNemar new p=0.0000e+00 (b=146,c=8023)
