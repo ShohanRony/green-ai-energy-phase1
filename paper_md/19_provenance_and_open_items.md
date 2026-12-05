@@ -23,8 +23,9 @@ numeric analysis result and is not written to a committed `analysis/results/*` f
   **now committed**, as of commit `0df0465` (mtime 2026-10-14 12:08:32 +0600, sha256
   `1461da71281d8403639f7ba32ddd9750cf32edf335b35247dfc9b015d818f9da`); recovered from a local
   folder, provenance recorded in `docs/provenance_recovered_files.md`. Its section 7 session
-  table lists Stage 5 x86-CPU sessions 1-3 only (status as written 2026-10-13); it predates
-  sessions 4-6 and does not cover them.
+  table lists Stage 5 x86-CPU sessions 1-3 only (status as written 2026-10-13); the file itself
+  was last modified 2026-10-14 12:08 +0600, after session 6 ended (2026-10-13 22:28 UTC), but
+  its session table was not updated to include sessions 4-6.
 
   Source: `docs/supervisor_decision_log.md`, `docs/provenance_recovered_files.md`
 
